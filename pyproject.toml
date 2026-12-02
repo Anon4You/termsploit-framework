@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termsploit-framework"
+version = "2.0.0"
+description = "Modular pentest console for Termux"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Anon4You" }]
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+    "phonenumbers",
+    "dnspython",
+    "cryptography",
+    "pypdf",
+    "prompt_toolkit",
+]
+
+[project.scripts]
+tsfconsole = "tsf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tsf*"]

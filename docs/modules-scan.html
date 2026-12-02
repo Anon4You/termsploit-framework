@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan modules — termsploit-framework</title>
+  <meta name="description" content="Scan modules in termsploit-framework: Port scan, admin panels, and web vulnerability checks.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-scan.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Scan modules — termsploit-framework">
+  <meta property="og:description" content="Scan modules in termsploit-framework: Port scan, admin panels, and web vulnerability checks.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-scan.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html">Install</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html" class="active" aria-current="page">Modules</a>
+        <a href="development.html">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html">Installation</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html" class="active" aria-current="page">Modules</a>
+        <a href="development.html">Development</a>
+      </nav>
+      <p class="sidebar-title">Module groups</p>
+      <nav aria-label="Module groups">
+        <a href="modules.html">All modules</a>
+        <a href="modules-analyze.html">Analyze</a>
+        <a href="modules-brute.html">Brute</a>
+        <a href="modules-crypto.html">Crypto</a>
+        <a href="modules-dos.html">DoS</a>
+        <a href="modules-gather.html">Gather</a>
+        <a href="modules-osint.html">OSINT</a>
+        <a href="modules-scan.html" class="active" aria-current="page">Scan</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Scan</p>
+<h1>Scan modules</h1>
+<p class="lede">Find open services and common web exposure.</p>
+<p>3 modules in this group.</p>
+
+      <article class="module" id="auxiliary-scan-adminpanel">
+        <p class="module-path">auxiliary/scan/adminpanel</p>
+        <h2>Admin Panel Finder</h2>
+        <p>Probe common administrative panel paths on a web server.</p>
+        <p class="module-meta">3 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>URL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Base URL (e.g. https://example.com)</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>10</code></td><td>Concurrent probes</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>8</code></td><td>Per-request timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/scan/adminpanel; set URL https://example.com; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-scan-port">
+        <p class="module-path">auxiliary/scan/port</p>
+        <h2>TCP Port Scanner</h2>
+        <p>Scan TCP ports on a host using the bundled Go scanner or a Python fallback.</p>
+        <p class="module-meta">5 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>RHOSTS</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Target host or IP</td></tr>
+              <tr><td><code>PORTS</code></td><td>text</td><td>no</td><td><code>1-1024</code></td><td>Ports (e.g. 1-1024 or 22,80,443)</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>200</code></td><td>Worker threads</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>1</code></td><td>Connect timeout in seconds</td></tr>
+              <tr><td><code>JSON</code></td><td>bool</td><td>no</td><td><code>false</code></td><td>Emit JSON output</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/scan/port; set RHOSTS 192.168.1.10; set PORTS 1-1024; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-scan-vuln">
+        <p class="module-path">auxiliary/scan/vuln</p>
+        <h2>Web Vulnerability Scanner</h2>
+        <p>Look for exposed files, reflected XSS and error-based SQL injection.</p>
+        <p class="module-meta">3 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>URL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Base URL (e.g. https://example.com/page)</td></tr>
+              <tr><td><code>PARAMS</code></td><td>text</td><td>no</td><td><code>id,input,q</code></td><td>Comma-separated parameters to test</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>8</code></td><td>Per-request timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/scan/vuln; set URL https://example.com/page; run&quot;</code></pre>
+      </article>
+
+      <div class="page-nav">
+        <a href="modules-osint.html">← OSINT</a>
+        <a class="next" href="development.html">Development →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

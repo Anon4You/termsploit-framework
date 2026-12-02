@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development — termsploit-framework</title>
+  <meta name="description" content="Develop termsploit-framework: architecture, project layout, adding modules, Go tools, build and test commands, docs deployment, and releases.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/development.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Development — termsploit-framework">
+  <meta property="og:description" content="Develop termsploit-framework: architecture, project layout, adding modules, Go tools, build and test commands, docs deployment, and releases.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/development.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html">Install</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html" class="active" aria-current="page">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html">Installation</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html" class="active" aria-current="page">Development</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / Development</p>
+      <h1>Development</h1>
+      <p class="lede">The codebase is a Python console with a small module registry, two optional Go binaries, and a static docs site. No build step is required to run the console.</p>
+
+      <h2 id="architecture">Architecture</h2>
+      <pre><code>tsfconsole
+  └─ tsf/cli.py            parse flags, load modules, start console
+       └─ tsf/console.py   prompt, dispatch, option validation
+            ├─ tsf/repl.py      history, suggestions, completion
+            ├─ tsf/ui.py        colors, banner, tables, spinners
+            └─ tsf/module.py    Opt + Module + registry
+                 └─ tsf/modules/&lt;group&gt;/&lt;name&gt;.py
+                      └─ bin/tsfscan, bin/tsfbrute   (optional Go path)</code></pre>
+      <p>The console is deliberately small. Modules own their logic and print their own output. The framework handles parsing, validation, history, and presentation.</p>
+
+      <h2 id="layout">Layout</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Path</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>tsf/</code></td><td>Python package: CLI, console, module framework, UI, modules.</td></tr>
+            <tr><td><code>tsf/modules/</code></td><td>Module implementations grouped by package.</td></tr>
+            <tr><td><code>cmd/tsfscan/</code></td><td>Go TCP scanner.</td></tr>
+            <tr><td><code>cmd/tsfbrute/</code></td><td>Go hash cracker.</td></tr>
+            <tr><td><code>banners/</code></td><td>ASCII banner art; the console picks one that fits the terminal.</td></tr>
+            <tr><td><code>docs/</code></td><td>This static site, served directly by GitHub Pages.</td></tr>
+            <tr><td><code>tests/smoke.py</code></td><td>End-to-end smoke check.</td></tr>
+            <tr><td><code>.github/workflows/release.yml</code></td><td>Tag-driven release pipeline.</td></tr>
+            <tr><td><code>install.sh</code></td><td>Termux installer and launcher setup.</td></tr>
+            <tr><td><code>Makefile</code></td><td>Build, test, and formatting targets.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="models">Module model</h2>
+      <p>A module is a <code>Module</code> dataclass registered by the <code>@module</code> decorator. It has a path, display name, description, options, and a <code>run</code> callable. The path controls the group: <code>auxiliary/&lt;category&gt;/&lt;name&gt;</code>.</p>
+      <p>Options are <code>Opt</code> objects with a name, description, type, required flag, default, and optional choices. Supported types are <code>text</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>port</code>, <code>path</code>, and <code>enum</code>.</p>
+      <pre><code>from ...module import Opt, module
+
+@module(
+    path="auxiliary/analyze/example",
+    name="Example Analyzer",
+    description="Print the target value.",
+    options=[
+        Opt("TARGET", "Value to print", required=True),
+        Opt("UPPER", "Uppercase the value", type="bool", default="true"),
+    ],
+)
+def run(opts):
+    value = opts["TARGET"]
+    print(value.upper() if opts["UPPER"] else value)
+    return 0</code></pre>
+      <p>Return <code>0</code> for success. A non-zero return is surfaced by the console as a module status.</p>
+
+      <h2 id="adding">Adding a module</h2>
+      <ol>
+        <li>Create a file in an existing package, for example <code>tsf/modules/util/example.py</code>.</li>
+        <li>Import it from that package’s <code>__init__.py</code>: <code>from . import example</code>.</li>
+        <li>Give it a unique <code>path</code>. The second segment becomes the category shown in the docs and console.</li>
+        <li>Add it to the matching <code>docs/modules-&lt;group&gt;.html</code> page.</li>
+        <li>Run <code>make test</code> and exercise it from <code>tsfconsole</code>.</li>
+      </ol>
+      <p>Keep optional imports inside the module’s run path so the console starts even when an extra package is missing.</p>
+      <pre><code>Anon4You (tsf) &gt; use auxiliary/analyze/example
+Anon4You (example) &gt; show options
+Anon4You (example) &gt; set TARGET hello
+Anon4You (example) &gt; run</code></pre>
+
+      <h2 id="go-tools">Go tools</h2>
+      <p>Both tools are small standalone binaries under <code>cmd/</code>. The Python modules prefer them when they exist and fall back to Python otherwise.</p>
+      <h3>tsfscan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Flag</th><th>Default</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>-host</code></td><td>required</td><td>Target host or IP.</td></tr>
+            <tr><td><code>-ports</code></td><td><code>1-1024</code></td><td>Ports or ranges, for example <code>22,80,443</code>.</td></tr>
+            <tr><td><code>-workers</code></td><td><code>200</code></td><td>Concurrent workers.</td></tr>
+            <tr><td><code>-timeout</code></td><td><code>1000</code></td><td>Connect timeout in milliseconds.</td></tr>
+            <tr><td><code>-json</code></td><td><code>false</code></td><td>Emit JSON results.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>tsfbrute</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Flag</th><th>Default</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>-hash</code></td><td>required</td><td>Hash digest to crack.</td></tr>
+            <tr><td><code>-type</code></td><td>auto</td><td><code>md5</code>, <code>sha1</code>, <code>sha224</code>, <code>sha256</code>, <code>sha384</code>, <code>sha512</code>. Auto-detected by length when blank.</td></tr>
+            <tr><td><code>-wordlist</code></td><td><code>-</code></td><td>Wordlist path, or <code>-</code> for stdin.</td></tr>
+            <tr><td><code>-workers</code></td><td>CPU count</td><td>Concurrent workers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Build them with <code>make build</code>. They are static, so they can be copied into the repository’s <code>bin/</code> directory.</p>
+
+      <h2 id="build">Build &amp; test</h2>
+      <pre><code>make build   # bin/tsfscan and bin/tsfbrute
+make test    # python compile check, smoke test, go vet
+make fmt     # gofmt the cmd tree</code></pre>
+      <p>The smoke test runs the console through its non-interactive path and checks encoding round-trips, module listing, version output, search suggestions, and the prompt.</p>
+      <pre><code>python3 -m tsf -q -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <p>For interactive changes, test in a real terminal at narrow and wide widths. The UI adapts below 70 columns.</p>
+
+      <h2 id="docs">Docs &amp; Pages</h2>
+      <p>The site is plain HTML, CSS, and JavaScript in <code>docs/</code>. There is no build step and no Jekyll processing; <code>docs/.nojekyll</code> disables it.</p>
+      <p>Preview locally:</p>
+      <pre><code>python3 -m http.server -d docs 8080</code></pre>
+      <p>Then open <code>http://localhost:8080/</code>. The site is published at <a href="https://anon4you.github.io/termsploit-framework/">anon4you.github.io/termsploit-framework</a>.</p>
+      <p>GitHub Pages configuration:</p>
+      <ol>
+        <li>Open repository <strong>Settings → Pages</strong>.</li>
+        <li>Set <strong>Source</strong> to <strong>Deploy from a branch</strong>.</li>
+        <li>Select branch <code>main</code> and folder <code>/docs</code>.</li>
+        <li>Save. Pushes that touch <code>docs/</code> publish automatically.</li>
+      </ol>
+      <div class="callout">
+        <span class="label">Note</span>
+        <p>Keep the Pages source on <code>main /docs</code>. The docs are static, so no Pages workflow is required.</p>
+      </div>
+
+      <h2 id="releases">Releases</h2>
+      <p>Releases are created by <code>.github/workflows/release.yml</code> when a tag matching <code>v*</code> is pushed.</p>
+      <p>Before tagging, update the version in:</p>
+      <ul>
+        <li><code>tsf/config.py</code> — <code>VERSION</code></li>
+        <li><code>pyproject.toml</code> — <code>project.version</code></li>
+      </ul>
+      <pre><code>git add -A
+git commit -m "release: v2.0.1"
+git tag v2.0.1
+git push origin main
+git push origin v2.0.1</code></pre>
+      <p>The workflow creates a GitHub Release for the tag with generated release notes. It does not compile or attach binaries; the installer builds the Go tools from source on the target device. GitHub attaches the source archives automatically.</p>
+
+      <div class="page-nav">
+        <a href="modules-scan.html">← Scan</a>
+        <span></span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSINT modules — termsploit-framework</title>
+  <meta name="description" content="OSINT modules in termsploit-framework: DNS, WHOIS, email, phone, IP, and username.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-osint.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OSINT modules — termsploit-framework">
+  <meta property="og:description" content="OSINT modules in termsploit-framework: DNS, WHOIS, email, phone, IP, and username.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-osint.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html">Install</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html" class="active" aria-current="page">Modules</a>
+        <a href="development.html">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html">Installation</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html" class="active" aria-current="page">Modules</a>
+        <a href="development.html">Development</a>
+      </nav>
+      <p class="sidebar-title">Module groups</p>
+      <nav aria-label="Module groups">
+        <a href="modules.html">All modules</a>
+        <a href="modules-analyze.html">Analyze</a>
+        <a href="modules-brute.html">Brute</a>
+        <a href="modules-crypto.html">Crypto</a>
+        <a href="modules-dos.html">DoS</a>
+        <a href="modules-gather.html">Gather</a>
+        <a href="modules-osint.html" class="active" aria-current="page">OSINT</a>
+        <a href="modules-scan.html">Scan</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / OSINT</p>
+<h1>OSINT modules</h1>
+<p class="lede">Collect public signals about a target.</p>
+<p>6 modules in this group.</p>
+
+      <article class="module" id="auxiliary-osint-dns">
+        <p class="module-path">auxiliary/osint/dns</p>
+        <h2>DNS Enumeration</h2>
+        <p>Look up DNS records and discover common subdomains for a domain.</p>
+        <p class="module-meta">4 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>DOMAIN</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Domain to enumerate</td></tr>
+              <tr><td><code>SUBDOMAINS</code></td><td>bool</td><td>no</td><td><code>true</code></td><td>Brute-force common subdomains</td></tr>
+              <tr><td><code>WORDLIST</code></td><td>path</td><td>no</td><td><code>—</code></td><td>Custom subdomain wordlist</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>20</code></td><td>Concurrent resolvers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/dns; set DOMAIN example.com; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-osint-email">
+        <p class="module-path">auxiliary/osint/email</p>
+        <h2>Email Recon</h2>
+        <p>Validate an email address and inspect its domain&#x27;s mail records.</p>
+        <p class="module-meta">1 option · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>EMAIL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Email address to inspect</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/email; set EMAIL admin@example.com; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-osint-ipinfo">
+        <p class="module-path">auxiliary/osint/ipinfo</p>
+        <h2>IP Address Lookup</h2>
+        <p>Resolve geolocation and network information for an IP address.</p>
+        <p class="module-meta">1 option</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>IP</code></td><td>text</td><td>no</td><td><code>—</code></td><td>IPv4/IPv6 address (blank = your public IP)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/ipinfo; set IP 1.1.1.1; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-osint-phone">
+        <p class="module-path">auxiliary/osint/phone</p>
+        <h2>Phone Number Lookup</h2>
+        <p>Validate a phone number and resolve carrier, region and line type.</p>
+        <p class="module-meta">2 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>PHONE</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Phone number to inspect</td></tr>
+              <tr><td><code>REGION</code></td><td>text</td><td>no</td><td><code>US</code></td><td>Default region code (ISO 3166-1 alpha-2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/phone; set PHONE +14155552671; set REGION US; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-osint-username">
+        <p class="module-path">auxiliary/osint/username</p>
+        <h2>Username Enumeration</h2>
+        <p>Check where a username is registered across public sites.</p>
+        <p class="module-meta">3 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>USERNAME</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Username to enumerate</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>12</code></td><td>Concurrent probes</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>8</code></td><td>Per-request timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/username; set USERNAME johndoe; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="auxiliary-osint-website">
+        <p class="module-path">auxiliary/osint/website</p>
+        <h2>Website Recon</h2>
+        <p>Gather DNS records and WHOIS registration data for a domain.</p>
+        <p class="module-meta">1 option · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>DOMAIN</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Domain to inspect</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use auxiliary/osint/website; set DOMAIN example.com; run&quot;</code></pre>
+      </article>
+
+      <div class="page-nav">
+        <a href="modules-gather.html">← Gather</a>
+        <a class="next" href="modules-scan.html">Scan →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

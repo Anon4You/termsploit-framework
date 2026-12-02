@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Console reference — termsploit-framework</title>
+  <meta name="description" content="The termsploit-framework console: prompt, commands, module workflow, option types, history, suggestions, scripting, and environment variables.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/console.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Console reference — termsploit-framework">
+  <meta property="og:description" content="The termsploit-framework console: prompt, commands, module workflow, option types, history, suggestions, scripting, and environment variables.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/console.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html">Install</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html" class="active" aria-current="page">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html">Installation</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html" class="active" aria-current="page">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Development</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / Console</p>
+      <h1>Console reference</h1>
+      <p class="lede">The console is the front door. It loads modules, validates options, provides history and completion, and hands the run to the module.</p>
+
+      <h2 id="launch">Launch &amp; flags</h2>
+      <pre><code>tsfconsole</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Flag</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>-q</code>, <code>--quiet</code></td><td>Do not print the banner. The loading spinner still runs.</td></tr>
+            <tr><td><code>-x CMD</code>, <code>--execute CMD</code></td><td>Run console commands and exit. Separate commands with <code>;</code> or newlines.</td></tr>
+            <tr><td><code>-r FILE</code>, <code>--resource FILE</code></td><td>Read commands from a file and exit.</td></tr>
+            <tr><td><code>-m PATH</code>, <code>--module PATH</code></td><td>Select a module on startup.</td></tr>
+            <tr><td><code>-v</code>, <code>--version</code></td><td>Print the version and live module counts.</td></tr>
+            <tr><td><code>-h</code>, <code>--help</code></td><td>Show usage.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Startup shows a 3-second loading spinner while modules register. Exiting shows a 3-second shutdown spinner and a short goodbye line.</p>
+
+      <h2 id="prompt">Prompt</h2>
+      <p>At the top level the prompt is:</p>
+      <pre><code>Anon4You (tsf) &gt;</code></pre>
+      <p>Inside a module, the short module path replaces <code>tsf</code>:</p>
+      <pre><code>Anon4You (scan/port) &gt;</code></pre>
+      <p>The username is underlined and the hint is green. Suggestions from history appear inline in green. Press <code>Tab</code> for the completion menu; it covers commands, module paths, option names, and enum or boolean values. Use the arrow keys to recall history.</p>
+
+      <h2 id="workflow">Module workflow</h2>
+      <p>Every module uses the same four steps.</p>
+      <pre><code>Anon4You (tsf) &gt; show modules
+Anon4You (tsf) &gt; use auxiliary/scan/port
+Anon4You (scan/port) &gt; show options
+Anon4You (scan/port) &gt; set RHOSTS 192.168.1.10
+Anon4You (scan/port) &gt; set PORTS 1-1024
+Anon4You (scan/port) &gt; run</code></pre>
+      <p><code>use</code> accepts a full path, a unique fragment, or a search index. <code>back</code> leaves the module. <code>check</code> runs a module’s optional check function when it has one.</p>
+      <pre><code>Anon4You (tsf) &gt; search dns
+Anon4You (tsf) &gt; use 1
+Anon4You (dns) &gt; show missing
+Anon4You (dns) &gt; back</code></pre>
+
+      <h2 id="commands">Commands</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Command</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>show modules</code></td><td>List every registered module.</td></tr>
+            <tr><td><code>show &lt;type&gt;</code></td><td>List modules of a type, for example <code>show auxiliary</code>.</td></tr>
+            <tr><td><code>show options</code></td><td>Show the current module’s options and values.</td></tr>
+            <tr><td><code>show missing</code></td><td>Show required options that are still unset.</td></tr>
+            <tr><td><code>show advanced</code></td><td>Show the current module’s options, including extras.</td></tr>
+            <tr><td><code>use &lt;module&gt;</code></td><td>Select a module by path, fragment, or search index.</td></tr>
+            <tr><td><code>info [module]</code></td><td>Show module name, path, author, description, and options.</td></tr>
+            <tr><td><code>search &lt;term&gt;</code></td><td>Search paths, names, and descriptions.</td></tr>
+            <tr><td><code>set NAME value</code></td><td>Set a module option.</td></tr>
+            <tr><td><code>set NAME</code></td><td>Set a boolean option to true.</td></tr>
+            <tr><td><code>setg NAME value</code></td><td>Set a global option shared by modules.</td></tr>
+            <tr><td><code>unset NAME</code></td><td>Clear a module option. <code>unset all</code> clears all module options.</td></tr>
+            <tr><td><code>unsetg NAME</code></td><td>Clear a global option. <code>unsetg all</code> clears all globals.</td></tr>
+            <tr><td><code>run</code>, <code>exploit</code>, <code>exec</code></td><td>Run the current module.</td></tr>
+            <tr><td><code>check</code></td><td>Run the module’s check function, when present.</td></tr>
+            <tr><td><code>back</code></td><td>Leave the current module.</td></tr>
+            <tr><td><code>banner</code></td><td>Print a random fitting banner.</td></tr>
+            <tr><td><code>clear</code></td><td>Clear the screen.</td></tr>
+            <tr><td><code>help</code>, <code>?</code></td><td>Show the command list.</td></tr>
+            <tr><td><code>sessions</code>, <code>jobs</code></td><td>Show sessions or jobs. The console currently reports none.</td></tr>
+            <tr><td><code>version</code></td><td>Show the version block and module counts.</td></tr>
+            <tr><td><code>exit</code>, <code>quit</code></td><td>Leave the console.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="options">Option types</h2>
+      <p>Options are validated before a module runs. Values with spaces can be quoted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Accepted values</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>Any string.</td></tr>
+            <tr><td><code>int</code></td><td>Integer.</td></tr>
+            <tr><td><code>float</code></td><td>Floating-point number.</td></tr>
+            <tr><td><code>bool</code></td><td><code>1</code>, <code>true</code>, <code>yes</code>, <code>on</code>, or <code>y</code> for true; anything else is false.</td></tr>
+            <tr><td><code>port</code></td><td>Integer from <code>1</code> to <code>65535</code>.</td></tr>
+            <tr><td><code>path</code></td><td>A filesystem path.</td></tr>
+            <tr><td><code>enum</code></td><td>One of the module’s listed choices.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Required options are marked in <code>show options</code>. If one is missing, <code>run</code> refuses and names the missing values. <code>show missing</code> lists them directly.</p>
+      <pre><code>Anon4You (brute/hash) &gt; set HASH 5d41402abc4b2a76b9719d911017c592
+Anon4You (brute/hash) &gt; set WORDLIST "/storage/emulated/0/wordlists/rockyou.txt"
+Anon4You (brute/hash) &gt; run</code></pre>
+
+      <h2 id="history">History &amp; completion</h2>
+      <p>History is stored in <code>~/.tsf_history</code>, mode <code>600</code>. Both the Prompt Toolkit and readline paths use the same plain-text file, so switching modes keeps your history.</p>
+      <ul>
+        <li>Arrow up and down move through history.</li>
+        <li>Inline green suggestions come from history as you type.</li>
+        <li><code>Tab</code> opens the completion menu for commands, modules, options, and enum/bool values.</li>
+        <li>The completion menu also appears while typing, except on values where free text is expected.</li>
+      </ul>
+      <p>If Prompt Toolkit is unavailable, the console falls back to readline with Tab completion and history.</p>
+
+      <h2 id="scripting">Scripting</h2>
+      <p>Use <code>-x</code> for a one-shot command sequence:</p>
+      <pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <p>Use <code>-r</code> for a resource file. Lines and semicolons both separate commands.</p>
+      <pre><code>use auxiliary/osint/website
+set DOMAIN example.com
+run
+back
+exit</code></pre>
+      <pre><code>tsfconsole -r recon.rc</code></pre>
+      <p>Use <code>-m</code> to open a module immediately:</p>
+      <pre><code>tsfconsole -m auxiliary/osint/ipinfo</code></pre>
+      <p>Scripts run without an interactive prompt. Module failures print a status line. The startup spinner only appears on a terminal, and there is no goodbye line.</p>
+
+      <h2 id="environment">Environment</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Effect</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>TSF_HISTORY</code></td><td>Use a different history file.</td></tr>
+            <tr><td><code>TSF_NO_PT</code></td><td>Skip Prompt Toolkit and use readline.</td></tr>
+            <tr><td><code>NO_COLOR</code></td><td>Disable ANSI colors.</td></tr>
+            <tr><td><code>TSF_ROOT</code></td><td>Override the project root used for banners and Go binaries. The launcher sets it automatically.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="examples">Examples</h2>
+      <h3>Encode a value</h3>
+      <pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <h3>Scan a host</h3>
+      <pre><code>tsfconsole -x "use auxiliary/scan/port; set RHOSTS 192.168.1.10; set PORTS 22,80,443; run"</code></pre>
+      <h3>Generate a reverse shell</h3>
+      <pre><code>tsfconsole -x "use auxiliary/gather/revshell; set LHOST 10.0.0.5; set LPORT 4444; set SHELL bash; run"</code></pre>
+      <h3>Inspect a domain</h3>
+      <pre><code>tsfconsole -x "use auxiliary/osint/website; set DOMAIN example.com; run"</code></pre>
+
+      <div class="page-nav">
+        <a href="quickstart.html">← Quick start</a>
+        <a class="next" href="modules.html">Modules →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

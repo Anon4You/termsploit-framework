@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation — termsploit-framework</title>
+  <meta name="description" content="Install termsploit-framework on Termux: one-line installer, local checkout, dependencies, updating, uninstalling, and troubleshooting.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/installation.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Installation — termsploit-framework">
+  <meta property="og:description" content="Install termsploit-framework on Termux: one-line installer, local checkout, dependencies, updating, uninstalling, and troubleshooting.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/installation.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html" class="active" aria-current="page">Install</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html" class="active" aria-current="page">Installation</a>
+        <a href="quickstart.html">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Development</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / Installation</p>
+      <h1>Installation</h1>
+      <p class="lede">termsploit-framework targets Termux on Android. The installer handles system packages, Python extras, the Go binaries, and the <code>tsfconsole</code> launcher.</p>
+
+      <h2 id="requirements">Requirements</h2>
+      <p>The core console is pure Python. A few modules use optional system tools or Python packages, and the Go tools make scanning and cracking much faster.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Needed for</th><th>Installed by</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Termux</strong></td><td>Target platform and package manager</td><td>You</td></tr>
+            <tr><td><strong>Python 3.10+</strong></td><td>Console and modules</td><td><code>pkg</code></td></tr>
+            <tr><td><strong>Go 1.21+</strong></td><td><code>tsfscan</code>, <code>tsfbrute</code></td><td><code>pkg</code> (optional)</td></tr>
+            <tr><td><strong>dnsutils</strong></td><td><code>dig</code> fallback for DNS/email</td><td><code>pkg</code></td></tr>
+            <tr><td><strong>whois</strong></td><td>Website and domain recon</td><td><code>pkg</code></td></tr>
+            <tr><td><strong>qpdf</strong></td><td>Fast PDF password checks</td><td><code>pkg</code> (optional)</td></tr>
+            <tr><td><strong>prompt_toolkit</strong></td><td>Inline suggestions, menus, history</td><td><code>pip</code></td></tr>
+            <tr><td><strong>dnspython, phonenumbers, pypdf</strong></td><td>Email, phone, and PDF helpers</td><td><code>pip</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Without Go, the port scanner and hash cracker fall back to Python. Without <code>qpdf</code>, PDF cracking uses <code>pypdf</code>. The console still runs if a Python extra is missing; only the modules that need it are affected.</p>
+
+      <h2 id="install">Install</h2>
+      <p>From Termux, run the installer:</p>
+      <pre><code>curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | bash</code></pre>
+      <p>The script runs <code>pkg update</code>, installs the base packages, installs the Python extras, builds the Go tools when Go is present, and writes the <code>tsfconsole</code> wrapper.</p>
+      <div class="callout">
+        <span class="label">Note</span>
+        <p>The installer removes an older <code>tsf</code> wrapper only when it points at this project. The supported entry point is <code>tsfconsole</code>.</p>
+      </div>
+      <p>Launch it:</p>
+      <pre><code>tsfconsole</code></pre>
+      <p>First launch shows a short loading spinner, the banner with live module counts, and the prompt:</p>
+      <pre><code>Anon4You (tsf) &gt;</code></pre>
+
+      <h2 id="local">Local checkout</h2>
+      <p>To work on modules or the console itself, clone the repository and run the installer from the checkout:</p>
+      <pre><code>git clone https://github.com/Anon4You/termsploit-framework.git
+cd termsploit-framework
+./install.sh</code></pre>
+      <p>The checkout becomes the installed source root, so edits are picked up on the next launch. You can also start the launcher directly without installing:</p>
+      <pre><code>./tsfconsole</code></pre>
+
+      <h3>Manual setup</h3>
+      <p>If you prefer to install the pieces yourself:</p>
+      <pre><code>pkg install -y python python-pip python-cryptography git curl dnsutils whois qpdf golang
+pip install phonenumbers dnspython pypdf prompt_toolkit
+make build
+./tsfconsole</code></pre>
+
+      <h2 id="layout">Installed layout</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Path</th><th>What it is</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>$PREFIX/bin/tsfconsole</code></td><td>Launcher wrapper that sets <code>TSF_ROOT</code> and starts <code>python3 -m tsf</code></td></tr>
+            <tr><td><code>$PREFIX/opt/termsploit</code></td><td>Source checkout used by a remote one-line install</td></tr>
+            <tr><td><code>bin/tsfscan</code></td><td>Go TCP port scanner</td></tr>
+            <tr><td><code>bin/tsfbrute</code></td><td>Go hash cracker</td></tr>
+            <tr><td><code>~/.tsf_history</code></td><td>Console history (override with <code>TSF_HISTORY</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="updating">Updating</h2>
+      <p>For a remote install, rerun the one-line installer. It clones the latest source and rebuilds the tools.</p>
+      <p>For a local checkout:</p>
+      <pre><code>git pull
+./install.sh</code></pre>
+      <p>After updating, check the version and module count:</p>
+      <pre><code>tsfconsole -v</code></pre>
+
+      <h2 id="uninstall">Uninstall</h2>
+      <p>Remove the launcher, the remote source tree, and the history file if you no longer need it:</p>
+      <pre><code>rm -f "$PREFIX/bin/tsfconsole"
+rm -rf "$PREFIX/opt/termsploit"
+rm -f ~/.tsf_history</code></pre>
+      <p>Do not remove shared Termux packages such as Python, Go, or <code>qpdf</code> unless you know nothing else uses them.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+
+      <h3><code>tsfconsole: command not found</code></h3>
+      <p>Close and reopen Termux, then check the wrapper:</p>
+      <pre><code>ls -l "$PREFIX/bin/tsfconsole"
+echo "$PATH"</code></pre>
+
+      <h3>Go build failed</h3>
+      <p>Install Go and rebuild. The console keeps working with Python fallbacks in the meantime.</p>
+      <pre><code>pkg install golang
+cd /path/to/termsploit-framework
+make build</code></pre>
+
+      <h3>DNS or email lookups fail</h3>
+      <p>Termux sometimes has no <code>/etc/resolv.conf</code>. Install <code>dig</code>; modules fall back to it when dnspython cannot resolve a configuration.</p>
+      <pre><code>pkg install dnsutils</code></pre>
+
+      <h3>PDF cracking is slow</h3>
+      <p>Install <code>qpdf</code> for the fast backend. Without it the module uses <code>pypdf</code>.</p>
+      <pre><code>pkg install qpdf</code></pre>
+
+      <h3>No colors or suggestions</h3>
+      <p>Colors are disabled when <code>NO_COLOR</code> is set. Prompt Toolkit is bypassed when <code>TSF_NO_PT</code> is set, which drops inline suggestions but keeps readline history and Tab completion.</p>
+      <pre><code>unset NO_COLOR TSF_NO_PT
+pip install prompt_toolkit</code></pre>
+
+      <div class="page-nav">
+        <a href="./">← Overview</a>
+        <a class="next" href="quickstart.html">Quick start →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,54 +1,145 @@
-## termsploit-framework
-Termsploit-Framework is a powerful and versatile penetration testing tool designed specifically for Termux, the terminal emulator and Linux environment for Android. This framework provides a suite of tools and scripts that help security professionals and enthusiasts conduct security assessments and penetration tests directly from their mobile devices.
+# termsploit-framework
 
-## Table of Contents
+A modular penetration-testing console for Termux. Clean, open source, no obfuscation.
+Python core, Go-powered scanner and brute engine, Bash installer.
 
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Development](#development)
-- [License](#license)
+Docs: <https://anon4you.github.io/termsploit-framework/>
 
-## Features
+> Use only against systems you own or are authorized to test.
 
-- **Mobile Penetration Testing**: Conduct penetration tests on the go using your Android device.
-- **Osint**: Easily gather information of social media accounts .
-- **DDoS** Run various types of ddos script using ddos module
-- **Bruteforce** Bruteforce hashes,zipfile and PDF password
-- **Scams** pshishing attack and url masking
-- **Encryp/Decrypt** Encrypt python code and obuscate bash code 
-- **User-Friendly Interface**: Simple command-line interface for ease of use.
-- **Active Development**: Continuously updated with new features and tools.
-
-## Installation
-
-To install Termsploit-Framework, follow these steps:
-
-1. Ensure you have Termux installed on your device. You can download it from the [Google Play Store](https://play.google.com/store/apps/details?id=com.termux) or [F-Droid](https://f-droid.org/packages/com.termux/).
-
-## Installation 
-```bash
-curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/scripts/install.sh | bash
-```
-
-## Usage
-
-To start using Termsploit-Framework, run the following command:
+## Install
 
 ```bash
-tsfconsole 
+curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | bash
 ```
 
-Follow the on-screen instructions to navigate through the available tools and modules.
+Or from a local checkout:
 
-## Development
+```bash
+./install.sh
+```
 
-Termsploit-Framework is currently in development. Contributions, suggestions, and feedback are welcome! 
+Requirements are handled by the installer: Python 3, Go, `qpdf`, `dig`, `whois`,
+and the Python extras `phonenumbers`, `dnspython`, `pypdf` and `prompt_toolkit`.
+Without Go, the scanner and hash cracker fall back to Python. Without `qpdf`, PDF
+cracking uses `pypdf`. The installer provides the `tsfconsole` command.
+
+## Launch
+
+```bash
+tsfconsole                 # interactive console
+tsfconsole -q              # no banner
+tsfconsole -m auxiliary/scan/port   # open a module on startup
+tsfconsole -x "use auxiliary/scan/port; set RHOSTS example.com; set PORTS 1-200; run"
+tsfconsole -r commands.txt # run a resource file
+```
+
+## Console
+
+The console follows the familiar `show / use / set / run` flow.
+
+```
+Anon4You (tsf) > show modules
+Anon4You (tsf) > use auxiliary/scan/port
+Anon4You (scan/port) > show options
+Anon4You (scan/port) > set RHOSTS 192.168.1.10
+Anon4You (scan/port) > set PORTS 1-1024
+Anon4You (scan/port) > run
+Anon4You (scan/port) > back
+Anon4You (tsf) > exit
+```
+
+| Command | What it does |
+|---|---|
+| `show modules` | List every module |
+| `show <type>` | List modules of a type (`auxiliary`, `payload`) |
+| `show options` | Options of the current module |
+| `show missing` | Required options still unset |
+| `use <module>` | Select a module (path, prefix or search index) |
+| `info [module]` | Module details |
+| `search <term>` | Search module names and descriptions |
+| `set NAME value` | Set a module option |
+| `setg NAME value` | Set a global option for every module |
+| `unset NAME` / `unset all` | Clear a module option |
+| `run` / `exploit` | Run the current module |
+| `back` | Leave the module |
+| `banner`, `clear`, `help`, `version`, `exit` | Console utilities |
+
+Quoted values are supported: `set URL "https://example.com/a b"`.
+
+A 3-second startup spinner runs while modules load, and a 3-second shutdown spinner
+followed by a goodbye line runs on exit. The banner and `tsfconsole -v` show live
+module and submodule counts.
+History is saved to `~/.tsf_history` (override with `TSF_HISTORY`). Arrow keys
+recall previous commands. With `prompt_toolkit` installed the console shows green
+inline suggestions from history and a completion menu while typing; Tab completes
+commands, module paths, option names and enum values. Without it, readline still
+provides history and Tab completion.
+
+The layout adapts to the terminal width: on narrow mobile screens tables collapse
+to compact lists, long descriptions wrap, and banner art is picked or cropped to fit.
+
+## Modules
+
+### auxiliary/brute
+- `auxiliary/brute/hash` — crack md5/sha1/sha2/blake2 hashes from a wordlist
+- `auxiliary/brute/zip` — crack an encrypted ZIP
+- `auxiliary/brute/pdf` — crack an encrypted PDF (qpdf backend, pypdf fallback)
+
+### auxiliary/scan
+- `auxiliary/scan/port` — TCP port scan (Go `tsfscan`, Python fallback)
+- `auxiliary/scan/adminpanel` — find common admin panels
+- `auxiliary/scan/vuln` — exposed files, reflected XSS, error-based SQLi
+
+### auxiliary/osint
+- `auxiliary/osint/username` — username presence across sites
+- `auxiliary/osint/ipinfo` — IP geolocation and network info
+- `auxiliary/osint/phone` — phone validation, carrier, region
+- `auxiliary/osint/email` — email validation and MX lookup
+- `auxiliary/osint/website` — DNS records and WHOIS
+- `auxiliary/osint/dns` — DNS records and subdomain discovery
+
+### auxiliary/dos
+- `auxiliary/dos/udp`, `auxiliary/dos/http`, `auxiliary/dos/slowloris`, `auxiliary/dos/l7`
+
+### auxiliary/gather
+- `auxiliary/gather/phish` — clone a page and capture submitted form data
+- `auxiliary/gather/urlmask` — shorten and mask a URL
+- `auxiliary/gather/revshell` — generate reverse-shell one-liners
+
+### auxiliary/crypto
+- `auxiliary/crypto/aes` — AES-256-GCM file vault
+
+### auxiliary/analyze
+- `auxiliary/analyze/hashid` — identify a hash type
+- `auxiliary/analyze/encode` — base64 / hex / URL encode and decode
+- `auxiliary/analyze/headers` — HTTP security-header audit
+
+## Build the Go tools
+
+```bash
+make build     # produces bin/tsfscan and bin/tsfbrute
+make test      # smoke test, compile-check python, vet go
+```
+
+`bin/tsfscan` and `bin/tsfbrute` are picked up automatically when present.
+The hash cracker uses every CPU core; the port scanner uses a worker pool.
+
+## Layout
+
+```
+tsf/            Python package (console, module framework, modules)
+  console.py    interactive console and command dispatch
+  module.py     option/module model and registry
+  modules/      every module, grouped by capability
+cmd/            Go binaries (tsfscan, tsfbrute)
+banners/        ASCII banners
+docs/           GitHub Pages site
+.github/        release workflow
+install.sh      Termux installer
+tsfconsole      launcher
+```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-Feel free to reach out with any questions or suggestions. Happy hacking!
+MIT. See [LICENSE](LICENSE).

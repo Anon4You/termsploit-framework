@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anon4you.github.io/termsploit-framework/sitemap.xml

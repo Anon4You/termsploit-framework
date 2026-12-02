@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start — termsploit-framework</title>
+  <meta name="description" content="Launch termsploit-framework and run a first module.">
+
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/quickstart.html">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quick start — termsploit-framework">
+  <meta property="og:description" content="Launch termsploit-framework and run a first module.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/quickstart.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">tsf</span>
+        <span class="brand-name">termsploit</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span> menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="installation.html">Install</a>
+        <a href="quickstart.html" class="active" aria-current="page">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Develop</a>
+        <a class="gh" href="https://github.com/Anon4You/termsploit-framework">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="sidebar">
+      <p class="sidebar-title">Documentation</p>
+      <nav aria-label="Documentation">
+        <a href="./">Overview</a>
+        <a href="installation.html">Installation</a>
+        <a href="quickstart.html" class="active" aria-current="page">Quick start</a>
+        <a href="console.html">Console</a>
+        <a href="modules.html">Modules</a>
+        <a href="development.html">Development</a>
+      </nav>
+    </aside>
+
+    <article class="content">
+<p class="crumb"><a href="./">Docs</a> / Quick start</p>
+<h1>Quick start</h1>
+<p class="lede">Install, launch, and run a module.</p>
+
+<h2>Install</h2>
+<pre><code>pkg update
+curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | bash</code></pre>
+<p>The installer adds the <code>tsfconsole</code> command, installs the Python extras, and builds the Go tools when Go is available. See <a href="installation.html">Installation</a> for local checkouts and troubleshooting.</p>
+
+<h2>Launch</h2>
+<pre><code>tsfconsole</code></pre>
+<p>The console starts with a banner and the top-level prompt:</p>
+<pre><code>Anon4You (tsf) &gt;</code></pre>
+
+<h2>Run a module</h2>
+<p>Select a module, inspect its required options, set them, and run it.</p>
+<pre><code>Anon4You (tsf) &gt; use auxiliary/scan/port
+Anon4You (scan/port) &gt; show options
+Anon4You (scan/port) &gt; set RHOSTS 192.168.1.10
+Anon4You (scan/port) &gt; set PORTS 1-1024
+Anon4You (scan/port) &gt; run</code></pre>
+<p><code>show missing</code> lists required options that are still unset. <code>back</code> leaves the module. <code>exit</code> closes the console.</p>
+
+<h2>Run without the prompt</h2>
+<pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+<p>The full command set is in the <a href="console.html">Console reference</a>.</p>
+
+      <div class="page-nav">
+        <a href="installation.html">← Installation</a>
+        <a class="next" href="console.html">Console →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="brand-mark">tsf</span>
+            <span class="brand-name">termsploit</span>
+          </a>
+          <p>Usage documentation for the termsploit-framework pentest console on Termux.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Docs</h4>
+            <a href="installation.html">Installation</a>
+            <a href="quickstart.html">Quick start</a>
+            <a href="console.html">Console</a>
+            <a href="modules.html">Modules</a>
+            <a href="development.html">Development</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/Anon4You/termsploit-framework">GitHub</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/releases">Releases</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/issues">Issues</a>
+            <a href="https://github.com/Anon4You/termsploit-framework/blob/main/LICENSE">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Anon4You · MIT</span>
+        <span>Use on systems you own or are authorised to test.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
