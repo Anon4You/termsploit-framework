@@ -7,6 +7,6 @@ def load_all():
     global _LOADED
     if _LOADED:
         return
-    from . import brute, ddos, osint, crypto, scam, scanner, payload, util  # noqa: F401
+    from . import brute, ddos, osint, crypto, scam, scanner, payload, util, obfuscate  # noqa: F401
 
     _LOADED = True

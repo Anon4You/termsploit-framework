@@ -1,6 +1,6 @@
 # termsploit-framework
 
-A modular penetration-testing console for Termux. Clean, open source, no obfuscation.
+A modular penetration-testing console for Termux. Clean, open source, scriptable.
 Python core, Go-powered scanner and brute engine, Bash installer.
 
 Docs: <https://anon4you.github.io/termsploit-framework/>
@@ -114,6 +114,11 @@ to compact lists, long descriptions wrap, and banner art is picked or cropped to
 - `auxiliary/analyze/hashid` — identify a hash type
 - `auxiliary/analyze/encode` — base64 / hex / URL encode and decode
 - `auxiliary/analyze/headers` — HTTP security-header audit
+
+### auxiliary/obfuscate
+- `auxiliary/obfuscate/base` — base64/base32/base58/hex/XOR/reverse/compression and the tsf layer
+- `auxiliary/obfuscate/script` — auto-detect Bash, Python, Ruby, Lua, JavaScript, PHP and PowerShell and wrap them in a compressed, key-masked numeric loader
+  - recover with the same module: `set MODE deobfuscate`, `set FILE script_ob.py`, then `run`
 
 ## Build the Go tools
 
