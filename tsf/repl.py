@@ -13,7 +13,6 @@ COMMANDS = [
     "check",
     "clear",
     "exit",
-    "exploit",
     "help",
     "info",
     "jobs",

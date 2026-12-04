@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analyze modules — termsploit-framework</title>
-  <meta name="description" content="Analyze modules in termsploit-framework: Encoding, hash identification, and HTTP security headers.">
+  <meta name="description" content="Analyze modules in termsploit-framework: Hash identification, HTTP security headers, JWT decoding, and CORS policy checks.">
 
   <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-analyze.html">
   <meta name="theme-color" content="#f6f8fa">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Analyze modules — termsploit-framework">
-  <meta property="og:description" content="Analyze modules in termsploit-framework: Encoding, hash identification, and HTTP security headers.">
+  <meta property="og:description" content="Analyze modules in termsploit-framework: Hash identification, HTTP security headers, JWT decoding, and CORS policy checks.">
   <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-analyze.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -55,11 +55,11 @@
         <a href="modules-analyze.html" class="active" aria-current="page">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
@@ -67,28 +67,30 @@
 <p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Analyze</p>
 <h1>Analyze modules</h1>
 <p class="lede">Inspect data and HTTP responses.</p>
-<p>3 modules in this group.</p>
+<p>4 modules in this group.</p>
 
-      <article class="module" id="auxiliary-analyze-encode">
-        <p class="module-path">auxiliary/analyze/encode</p>
-        <h2>Encode / Decode</h2>
-        <p>Encode or decode data using base64, hex or URL encoding.</p>
-        <p class="module-meta">3 options · 1 required</p>
+      <article class="module" id="module-analyze-cors">
+        <p class="module-path">module/analyze/cors</p>
+        <h2>CORS Policy Checker</h2>
+        <p>Check a URL for reflected origins, wildcard policies, credentials, and preflight behaviour.</p>
+        <p class="module-meta">5 options · 1 required</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td><code>MODE</code></td><td>enum</td><td>yes</td><td><code>—</code></td><td>Operation<br>choices: <code>base64-encode</code>, <code>base64-decode</code>, <code>hex-encode</code>, <code>hex-decode</code>, <code>url-encode</code>, <code>url-decode</code></td></tr>
-              <tr><td><code>DATA</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Value to transform</td></tr>
-              <tr><td><code>FILE</code></td><td>path</td><td>no</td><td><code>—</code></td><td>Read input from a file instead of DATA</td></tr>
+              <tr><td><code>URL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Target URL</td></tr>
+              <tr><td><code>ORIGIN</code></td><td>text</td><td>no</td><td><code>https://example.com</code></td><td>Origin to test</td></tr>
+              <tr><td><code>PREFLIGHT</code></td><td>bool</td><td>no</td><td><code>true</code></td><td>Also send an OPTIONS preflight</td></tr>
+              <tr><td><code>REQUEST_METHOD</code></td><td>text</td><td>no</td><td><code>GET</code></td><td>Method requested during preflight</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>8</code></td><td>Request timeout in seconds</td></tr>
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/analyze/cors; set URL https://example.com; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-analyze-hashid">
-        <p class="module-path">auxiliary/analyze/hashid</p>
+      <article class="module" id="module-analyze-hashid">
+        <p class="module-path">module/analyze/hashid</p>
         <h2>Hash Identifier</h2>
         <p>Guess the algorithm of a hash from its format and length.</p>
         <p class="module-meta">1 option · 1 required</p>
@@ -100,11 +102,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/analyze/hashid; set HASH 5d41402abc4b2a76b9719d911017c592; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/analyze/hashid; set HASH 5d41402abc4b2a76b9719d911017c592; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-analyze-headers">
-        <p class="module-path">auxiliary/analyze/headers</p>
+      <article class="module" id="module-analyze-headers">
+        <p class="module-path">module/analyze/headers</p>
         <h2>HTTP Security Headers</h2>
         <p>Analyze the HTTP security headers returned by a web server.</p>
         <p class="module-meta">2 options · 1 required</p>
@@ -117,7 +119,24 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/analyze/headers; set URL https://example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/analyze/headers; set URL https://example.com; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-analyze-jwt">
+        <p class="module-path">module/analyze/jwt</p>
+        <h2>JWT Analyzer</h2>
+        <p>Decode a JWT, inspect claims, flag unsigned tokens, and verify HMAC signatures with a known secret.</p>
+        <p class="module-meta">2 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>JWT</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>JWT value</td></tr>
+              <tr><td><code>SECRET</code></td><td>text</td><td>no</td><td><code>—</code></td><td>HMAC secret for signature verification</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/analyze/jwt; set JWT eyJhbGciOi...; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">

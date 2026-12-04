@@ -103,13 +103,13 @@ class Console:
             ["set <NAME> <value>", "Set a module option"],
             ["setg <NAME> <value>", "Set a global option"],
             ["show modules", "List all modules"],
-            ["show <type>", "List modules of a type"],
+            ["show <type|group>", "List modules by type or group"],
             ["show options", "Show current module options"],
             ["show missing", "Show required options still unset"],
             ["unset <NAME> / all", "Clear a module option"],
             ["unsetg <NAME> / all", "Clear a global option"],
             ["use <module>", "Select a module"],
-            ["run / exploit", "Run the current module"],
+            ["run", "Run the current module"],
             ["check", "Run the current module's check"],
             ["sessions / jobs", "Show sessions / jobs"],
             ["version", "Show framework version"],
@@ -148,6 +148,8 @@ class Console:
                 self._print_options(self.current.options)
         elif what in types():
             self._list_modules([m for m in MODULES.values() if m.type == what])
+        elif any(m.path.split("/")[1] == what for m in MODULES.values() if "/" in m.path):
+            self._list_modules([m for m in MODULES.values() if m.path.split("/")[1] == what])
         else:
             ui.bad(f"unknown show target '{what}' (try: modules, options, missing, {', '.join(types())})")
 
@@ -179,7 +181,7 @@ class Console:
             for line in textwrap.wrap(mod.name, max(10, ui.term_width() - 6)):
                 print("      " + line)
         else:
-            ui.good(f"Using module {ui.paint(mod.path, 'bold', 'cyan')} - {mod.name}")
+            ui.good(f"Using {ui.paint(mod.path, 'bold', 'cyan')} - {mod.name}")
         return mod
 
     def cmd_back(self, args):
@@ -372,7 +374,7 @@ class Console:
             self.cmd_unset(args)
         elif cmd == "unsetg":
             self.cmd_unset(args, global_scope=True)
-        elif cmd in ("run", "exploit", "exec"):
+        elif cmd == "run":
             self.cmd_run(args)
         elif cmd == "check":
             self.cmd_run(args, mode="check")

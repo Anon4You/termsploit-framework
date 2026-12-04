@@ -33,7 +33,7 @@ pkg install -y python python-pip python-cryptography git curl dnsutils whois qpd
     || warn "some packages failed to install; continuing"
 
 say "installing python extras"
-pip install phonenumbers dnspython pypdf prompt_toolkit \
+pip install phonenumbers dnspython pypdf paramiko prompt_toolkit \
     || warn "some python extras failed; core still works"
 
 if command -v go >/dev/null 2>&1; then

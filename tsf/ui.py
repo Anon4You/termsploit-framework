@@ -186,12 +186,13 @@ def version_info():
     print()
     print(paint(f"       =[ termsploit v{config.VERSION}", "cyan"))
     print(paint(f"  +----=[ {len(MODULES)} modules", "cyan"))
-    type_items = [
-        f"{count} {name}"
-        for name, count in sorted(type_count.items(), key=lambda item: (-item[1], item[0]))
-    ]
-    for line in _wrap_counts(type_items, "  +----=[ "):
-        print(paint(line, "cyan"))
+    if len(type_count) > 1:
+        type_items = [
+            f"{count} {name}"
+            for name, count in sorted(type_count.items(), key=lambda item: (-item[1], item[0]))
+        ]
+        for line in _wrap_counts(type_items, "  +----=[ "):
+            print(paint(line, "cyan"))
     category_items = [
         f"{count} {name}"
         for name, count in sorted(category_count.items(), key=lambda item: (-item[1], item[0]))

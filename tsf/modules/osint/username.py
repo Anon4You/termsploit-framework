@@ -36,7 +36,7 @@ def _probe(entry, username, timeout):
 
 
 @module(
-    path="auxiliary/osint/username",
+    path="module/osint/username",
     name="Username Enumeration",
     description="Check where a username is registered across public sites.",
     options=[

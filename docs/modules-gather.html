@@ -55,22 +55,22 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html" class="active" aria-current="page">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
     <article class="content">
 <p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Gather</p>
 <h1>Gather modules</h1>
-<p class="lede">Build payloads and capture surfaces.</p>
+<p class="lede">Generate reverse shells, clone pages, and mask URLs.</p>
 <p>3 modules in this group.</p>
 
-      <article class="module" id="auxiliary-gather-phish">
-        <p class="module-path">auxiliary/gather/phish</p>
+      <article class="module" id="module-gather-phish">
+        <p class="module-path">module/gather/phish</p>
         <h2>Credential Harvester</h2>
         <p>Clone a page, serve it locally and log submitted form data (authorised testing only).</p>
         <p class="module-meta">5 options · 2 required</p>
@@ -86,11 +86,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/gather/phish; set URL https://example.com/login; set SRVPORT 8080; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/gather/phish; set URL https://example.com/login; set SRVPORT 8080; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-gather-revshell">
-        <p class="module-path">auxiliary/gather/revshell</p>
+      <article class="module" id="module-gather-revshell">
+        <p class="module-path">module/gather/revshell</p>
         <h2>Reverse Shell Generator</h2>
         <p>Generate a reverse shell one-liner for a given lhost/lport and language.</p>
         <p class="module-meta">3 options · 2 required</p>
@@ -104,11 +104,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/gather/revshell; set LHOST 10.0.0.5; set LPORT 4444; set SHELL bash; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/gather/revshell; set LHOST 10.0.0.5; set LPORT 4444; set SHELL bash; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-gather-urlmask">
-        <p class="module-path">auxiliary/gather/urlmask</p>
+      <article class="module" id="module-gather-urlmask">
+        <p class="module-path">module/gather/urlmask</p>
         <h2>URL Masker</h2>
         <p>Shorten a URL and build a user@host style masked link.</p>
         <p class="module-meta">2 options · 1 required</p>
@@ -121,11 +121,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/gather/urlmask; set URL https://example.com; set DOMAIN example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/gather/urlmask; set URL https://example.com; set DOMAIN example.com; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">
-        <a href="modules-dos.html">← DoS</a>
+        <a href="modules-ddos.html">← DDoS</a>
         <a class="next" href="modules-obfuscate.html">Obfuscate →</a>
       </div>
     </article>

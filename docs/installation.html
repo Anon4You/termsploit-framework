@@ -71,11 +71,11 @@
             <tr><td><strong>whois</strong></td><td>Website and domain recon</td><td><code>pkg</code></td></tr>
             <tr><td><strong>qpdf</strong></td><td>Fast PDF password checks</td><td><code>pkg</code> (optional)</td></tr>
             <tr><td><strong>prompt_toolkit</strong></td><td>Inline suggestions, menus, history</td><td><code>pip</code></td></tr>
-            <tr><td><strong>dnspython, phonenumbers, pypdf</strong></td><td>Email, phone, and PDF helpers</td><td><code>pip</code></td></tr>
+            <tr><td><strong>dnspython, phonenumbers, pypdf, paramiko</strong></td><td>Email, phone, PDF, and SSH helpers</td><td><code>pip</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p>Without Go, the port scanner and hash cracker fall back to Python. Without <code>qpdf</code>, PDF cracking uses <code>pypdf</code>. The console still runs if a Python extra is missing; only the modules that need it are affected.</p>
+      <p>Without Go, the port scanner and hash cracker fall back to Python. Without <code>qpdf</code>, PDF cracking uses <code>pypdf</code>. SSH brute force needs <code>paramiko</code>. The console still runs if a Python extra is missing; only the modules that need it are affected.</p>
 
       <h2 id="install">Install</h2>
       <p>From Termux, run the installer:</p>
@@ -101,7 +101,7 @@ cd termsploit-framework
       <h3>Manual setup</h3>
       <p>If you prefer to install the pieces yourself:</p>
       <pre><code>pkg install -y python python-pip python-cryptography git curl dnsutils whois qpdf golang
-pip install phonenumbers dnspython pypdf prompt_toolkit
+pip install phonenumbers dnspython pypdf paramiko prompt_toolkit
 make build
 ./tsfconsole</code></pre>
 

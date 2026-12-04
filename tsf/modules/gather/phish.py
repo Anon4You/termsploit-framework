@@ -10,7 +10,7 @@ FORM_RE = re.compile(r"<form\b[^>]*>", re.IGNORECASE)
 
 
 @module(
-    path="auxiliary/gather/phish",
+    path="module/gather/phish",
     name="Credential Harvester",
     description="Clone a page, serve it locally and log submitted form data (authorised testing only).",
     options=[

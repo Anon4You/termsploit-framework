@@ -68,15 +68,15 @@ curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | 
 
 <h2>Run a module</h2>
 <p>Select a module, inspect its required options, set them, and run it.</p>
-<pre><code>Anon4You (tsf) &gt; use auxiliary/scan/port
-Anon4You (scan/port) &gt; show options
-Anon4You (scan/port) &gt; set RHOSTS 192.168.1.10
-Anon4You (scan/port) &gt; set PORTS 1-1024
-Anon4You (scan/port) &gt; run</code></pre>
+<pre><code>Anon4You (tsf) &gt; use module/scanner/port
+Anon4You (scanner/port) &gt; show options
+Anon4You (scanner/port) &gt; set RHOSTS 192.168.1.10
+Anon4You (scanner/port) &gt; set PORTS 1-1024
+Anon4You (scanner/port) &gt; run</code></pre>
 <p><code>show missing</code> lists required options that are still unset. <code>back</code> leaves the module. <code>exit</code> closes the console.</p>
 
 <h2>Run without the prompt</h2>
-<pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+<pre><code>tsfconsole -x "use module/obfuscate/base; set MODE encode; set METHOD base64; set DATA hello; run"</code></pre>
 <p>The full command set is in the <a href="console.html">Console reference</a>.</p>
 
       <div class="page-nav">

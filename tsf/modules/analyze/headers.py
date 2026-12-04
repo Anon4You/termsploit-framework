@@ -18,7 +18,7 @@ DISCLOSURE_HEADERS = ["Server", "X-Powered-By", "X-AspNet-Version"]
 
 
 @module(
-    path="auxiliary/analyze/headers",
+    path="module/analyze/headers",
     name="HTTP Security Headers",
     description="Analyze the HTTP security headers returned by a web server.",
     options=[

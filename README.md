@@ -20,17 +20,18 @@ Or from a local checkout:
 ```
 
 Requirements are handled by the installer: Python 3, Go, `qpdf`, `dig`, `whois`,
-and the Python extras `phonenumbers`, `dnspython`, `pypdf` and `prompt_toolkit`.
+and the Python extras `phonenumbers`, `dnspython`, `pypdf`, `paramiko` and `prompt_toolkit`.
 Without Go, the scanner and hash cracker fall back to Python. Without `qpdf`, PDF
-cracking uses `pypdf`. The installer provides the `tsfconsole` command.
+cracking uses `pypdf`. SSH brute force uses `paramiko`. The installer provides the
+`tsfconsole` command.
 
 ## Launch
 
 ```bash
 tsfconsole                 # interactive console
 tsfconsole -q              # no banner
-tsfconsole -m auxiliary/scan/port   # open a module on startup
-tsfconsole -x "use auxiliary/scan/port; set RHOSTS example.com; set PORTS 1-200; run"
+tsfconsole -m module/scanner/port   # open a module on startup
+tsfconsole -x "use module/scanner/port; set RHOSTS example.com; set PORTS 1-200; run"
 tsfconsole -r commands.txt # run a resource file
 ```
 
@@ -40,19 +41,19 @@ The console follows the familiar `show / use / set / run` flow.
 
 ```
 Anon4You (tsf) > show modules
-Anon4You (tsf) > use auxiliary/scan/port
-Anon4You (scan/port) > show options
-Anon4You (scan/port) > set RHOSTS 192.168.1.10
-Anon4You (scan/port) > set PORTS 1-1024
-Anon4You (scan/port) > run
-Anon4You (scan/port) > back
+Anon4You (tsf) > use module/scanner/port
+Anon4You (scanner/port) > show options
+Anon4You (scanner/port) > set RHOSTS 192.168.1.10
+Anon4You (scanner/port) > set PORTS 1-1024
+Anon4You (scanner/port) > run
+Anon4You (scanner/port) > back
 Anon4You (tsf) > exit
 ```
 
 | Command | What it does |
 |---|---|
 | `show modules` | List every module |
-| `show <type>` | List modules of a type (`auxiliary`, `payload`) |
+| `show <type or group>` | List modules by type or group (`module`, `brute`, `scanner`) |
 | `show options` | Options of the current module |
 | `show missing` | Required options still unset |
 | `use <module>` | Select a module (path, prefix or search index) |
@@ -61,7 +62,7 @@ Anon4You (tsf) > exit
 | `set NAME value` | Set a module option |
 | `setg NAME value` | Set a global option for every module |
 | `unset NAME` / `unset all` | Clear a module option |
-| `run` / `exploit` | Run the current module |
+| `run` | Run the current module |
 | `back` | Leave the module |
 | `banner`, `clear`, `help`, `version`, `exit` | Console utilities |
 
@@ -81,43 +82,49 @@ to compact lists, long descriptions wrap, and banner art is picked or cropped to
 
 ## Modules
 
-### auxiliary/brute
-- `auxiliary/brute/hash` — crack md5/sha1/sha2/blake2 hashes from a wordlist
-- `auxiliary/brute/zip` — crack an encrypted ZIP
-- `auxiliary/brute/pdf` — crack an encrypted PDF (qpdf backend, pypdf fallback)
+### module/brute
+- `module/brute/hash` — crack md5/sha1/sha2/blake2 hashes from a wordlist
+- `module/brute/zip` — crack an encrypted ZIP
+- `module/brute/pdf` — crack an encrypted PDF (qpdf backend, pypdf fallback)
+- `module/brute/ssh` — try SSH usernames and passwords with Paramiko
+- `module/brute/ftp` — try FTP usernames and passwords
+- `module/brute/http` — try HTTP Basic authentication
+- `module/brute/dir` — discover web paths with status and extension filters
 
-### auxiliary/scan
-- `auxiliary/scan/port` — TCP port scan (Go `tsfscan`, Python fallback)
-- `auxiliary/scan/adminpanel` — find common admin panels
-- `auxiliary/scan/vuln` — exposed files, reflected XSS, error-based SQLi
+### module/scanner
+- `module/scanner/port` — TCP port scan (Go `tsfscan`, Python fallback)
+- `module/scanner/service` — TCP service fingerprinting with banners
+- `module/scanner/adminpanel` — find common admin panels
+- `module/scanner/vuln` — exposed files, reflected XSS, error-based SQLi
 
-### auxiliary/osint
-- `auxiliary/osint/username` — username presence across sites
-- `auxiliary/osint/ipinfo` — IP geolocation and network info
-- `auxiliary/osint/phone` — phone validation, carrier, region
-- `auxiliary/osint/email` — email validation and MX lookup
-- `auxiliary/osint/website` — DNS records and WHOIS
-- `auxiliary/osint/dns` — DNS records and subdomain discovery
+### module/osint
+- `module/osint/username` — username presence across sites
+- `module/osint/ipinfo` — IP geolocation and network info
+- `module/osint/phone` — phone validation, carrier, region
+- `module/osint/email` — email validation and MX lookup
+- `module/osint/website` — DNS records and WHOIS
+- `module/osint/dns` — DNS records and subdomain discovery
 
-### auxiliary/dos
-- `auxiliary/dos/udp`, `auxiliary/dos/http`, `auxiliary/dos/slowloris`, `auxiliary/dos/l7`
+### module/ddos
+- `module/ddos/udp`, `module/ddos/http`, `module/ddos/slowloris`, `module/ddos/l7`
 
-### auxiliary/gather
-- `auxiliary/gather/phish` — clone a page and capture submitted form data
-- `auxiliary/gather/urlmask` — shorten and mask a URL
-- `auxiliary/gather/revshell` — generate reverse-shell one-liners
+### module/gather
+- `module/gather/phish` — clone a page and capture submitted form data
+- `module/gather/urlmask` — shorten and mask a URL
+- `module/gather/revshell` — generate reverse-shell one-liners
 
-### auxiliary/crypto
-- `auxiliary/crypto/aes` — AES-256-GCM file vault
+### module/crypto
+- `module/crypto/aes` — AES-256-GCM file vault
 
-### auxiliary/analyze
-- `auxiliary/analyze/hashid` — identify a hash type
-- `auxiliary/analyze/encode` — base64 / hex / URL encode and decode
-- `auxiliary/analyze/headers` — HTTP security-header audit
+### module/analyze
+- `module/analyze/hashid` — identify a hash type
+- `module/analyze/headers` — HTTP security-header audit
+- `module/analyze/jwt` — decode JWTs and verify HMAC signatures
+- `module/analyze/cors` — check CORS origin reflection and credentials
 
-### auxiliary/obfuscate
-- `auxiliary/obfuscate/base` — base64/base32/base58/hex/XOR/reverse/compression and the tsf layer
-- `auxiliary/obfuscate/script` — auto-detect Bash, Python, Ruby, Lua, JavaScript, PHP and PowerShell and wrap them in a compressed, key-masked numeric loader
+### module/obfuscate
+- `module/obfuscate/base` — base64/base32/base58/hex/URL/XOR/reverse/compression and the tsf layer
+- `module/obfuscate/script` — auto-detect Bash, Python, Ruby, Lua, JavaScript, PHP and PowerShell and wrap them in a compressed, key-masked numeric loader
   - recover with the same module: `set MODE deobfuscate`, `set FILE script_ob.py`, then `run`
 
 ## Build the Go tools

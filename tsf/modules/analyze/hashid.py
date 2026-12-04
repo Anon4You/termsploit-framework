@@ -24,7 +24,7 @@ PREFIX = {
 
 
 @module(
-    path="auxiliary/analyze/hashid",
+    path="module/analyze/hashid",
     name="Hash Identifier",
     description="Guess the algorithm of a hash from its format and length.",
     options=[

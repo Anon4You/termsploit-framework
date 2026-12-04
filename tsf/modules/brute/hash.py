@@ -38,7 +38,7 @@ def digest(algo, word):
 
 
 @module(
-    path="auxiliary/brute/hash",
+    path="module/brute/hash",
     name="Hash Cracker",
     description="Crack a password hash against a wordlist.",
     options=[

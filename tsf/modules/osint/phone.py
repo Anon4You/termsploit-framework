@@ -4,7 +4,7 @@ from ...module import Opt, module
 
 
 @module(
-    path="auxiliary/osint/phone",
+    path="module/osint/phone",
     name="Phone Number Lookup",
     description="Validate a phone number and resolve carrier, region and line type.",
     options=[

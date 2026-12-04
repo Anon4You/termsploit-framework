@@ -79,22 +79,22 @@
       <p>At the top level the prompt is:</p>
       <pre><code>Anon4You (tsf) &gt;</code></pre>
       <p>Inside a module, the short module path replaces <code>tsf</code>:</p>
-      <pre><code>Anon4You (scan/port) &gt;</code></pre>
+      <pre><code>Anon4You (scanner/port) &gt;</code></pre>
       <p>The username is underlined and the hint is green. Suggestions from history appear inline in green. Press <code>Tab</code> for the completion menu; it covers commands, module paths, option names, and enum or boolean values. Use the arrow keys to recall history.</p>
 
       <h2 id="workflow">Module workflow</h2>
       <p>Every module uses the same four steps.</p>
       <pre><code>Anon4You (tsf) &gt; show modules
-Anon4You (tsf) &gt; use auxiliary/scan/port
-Anon4You (scan/port) &gt; show options
-Anon4You (scan/port) &gt; set RHOSTS 192.168.1.10
-Anon4You (scan/port) &gt; set PORTS 1-1024
-Anon4You (scan/port) &gt; run</code></pre>
+Anon4You (tsf) &gt; use module/scanner/port
+Anon4You (scanner/port) &gt; show options
+Anon4You (scanner/port) &gt; set RHOSTS 192.168.1.10
+Anon4You (scanner/port) &gt; set PORTS 1-1024
+Anon4You (scanner/port) &gt; run</code></pre>
       <p><code>use</code> accepts a full path, a unique fragment, or a search index. <code>back</code> leaves the module. <code>check</code> runs a module’s optional check function when it has one.</p>
       <pre><code>Anon4You (tsf) &gt; search dns
 Anon4You (tsf) &gt; use 1
-Anon4You (dns) &gt; show missing
-Anon4You (dns) &gt; back</code></pre>
+Anon4You (osint/dns) &gt; show missing
+Anon4You (osint/dns) &gt; back</code></pre>
 
       <h2 id="commands">Commands</h2>
       <div class="table-wrap">
@@ -104,7 +104,7 @@ Anon4You (dns) &gt; back</code></pre>
           </thead>
           <tbody>
             <tr><td><code>show modules</code></td><td>List every registered module.</td></tr>
-            <tr><td><code>show &lt;type&gt;</code></td><td>List modules of a type, for example <code>show auxiliary</code>.</td></tr>
+            <tr><td><code>show &lt;type|group&gt;</code></td><td>List modules by type or group, for example <code>show module</code> or <code>show brute</code>.</td></tr>
             <tr><td><code>show options</code></td><td>Show the current module’s options and values.</td></tr>
             <tr><td><code>show missing</code></td><td>Show required options that are still unset.</td></tr>
             <tr><td><code>show advanced</code></td><td>Show the current module’s options, including extras.</td></tr>
@@ -116,7 +116,7 @@ Anon4You (dns) &gt; back</code></pre>
             <tr><td><code>setg NAME value</code></td><td>Set a global option shared by modules.</td></tr>
             <tr><td><code>unset NAME</code></td><td>Clear a module option. <code>unset all</code> clears all module options.</td></tr>
             <tr><td><code>unsetg NAME</code></td><td>Clear a global option. <code>unsetg all</code> clears all globals.</td></tr>
-            <tr><td><code>run</code>, <code>exploit</code>, <code>exec</code></td><td>Run the current module.</td></tr>
+            <tr><td><code>run</code></td><td>Run the current module.</td></tr>
             <tr><td><code>check</code></td><td>Run the module’s check function, when present.</td></tr>
             <tr><td><code>back</code></td><td>Leave the current module.</td></tr>
             <tr><td><code>banner</code></td><td>Print a random fitting banner.</td></tr>
@@ -164,16 +164,16 @@ Anon4You (brute/hash) &gt; run</code></pre>
 
       <h2 id="scripting">Scripting</h2>
       <p>Use <code>-x</code> for a one-shot command sequence:</p>
-      <pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <pre><code>tsfconsole -x "use module/obfuscate/base; set MODE encode; set METHOD base64; set DATA hello; run"</code></pre>
       <p>Use <code>-r</code> for a resource file. Lines and semicolons both separate commands.</p>
-      <pre><code>use auxiliary/osint/website
+      <pre><code>use module/osint/website
 set DOMAIN example.com
 run
 back
 exit</code></pre>
       <pre><code>tsfconsole -r recon.rc</code></pre>
       <p>Use <code>-m</code> to open a module immediately:</p>
-      <pre><code>tsfconsole -m auxiliary/osint/ipinfo</code></pre>
+      <pre><code>tsfconsole -m module/osint/ipinfo</code></pre>
       <p>Scripts run without an interactive prompt. Module failures print a status line. The startup spinner only appears on a terminal, and there is no goodbye line.</p>
 
       <h2 id="environment">Environment</h2>
@@ -193,13 +193,13 @@ exit</code></pre>
 
       <h2 id="examples">Examples</h2>
       <h3>Encode a value</h3>
-      <pre><code>tsfconsole -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <pre><code>tsfconsole -x "use module/obfuscate/base; set MODE encode; set METHOD base64; set DATA hello; run"</code></pre>
       <h3>Scan a host</h3>
-      <pre><code>tsfconsole -x "use auxiliary/scan/port; set RHOSTS 192.168.1.10; set PORTS 22,80,443; run"</code></pre>
+      <pre><code>tsfconsole -x "use module/scanner/port; set RHOSTS 192.168.1.10; set PORTS 22,80,443; run"</code></pre>
       <h3>Generate a reverse shell</h3>
-      <pre><code>tsfconsole -x "use auxiliary/gather/revshell; set LHOST 10.0.0.5; set LPORT 4444; set SHELL bash; run"</code></pre>
+      <pre><code>tsfconsole -x "use module/gather/revshell; set LHOST 10.0.0.5; set LPORT 4444; set SHELL bash; run"</code></pre>
       <h3>Inspect a domain</h3>
-      <pre><code>tsfconsole -x "use auxiliary/osint/website; set DOMAIN example.com; run"</code></pre>
+      <pre><code>tsfconsole -x "use module/osint/website; set DOMAIN example.com; run"</code></pre>
 
       <div class="page-nav">
         <a href="quickstart.html">← Quick start</a>

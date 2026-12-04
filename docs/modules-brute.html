@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brute modules — termsploit-framework</title>
-  <meta name="description" content="Brute modules in termsploit-framework: Hash, ZIP, and PDF password recovery.">
+  <meta name="description" content="Brute modules in termsploit-framework: hash, archive, PDF, SSH, FTP, HTTP, and directory brute force.">
 
   <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-brute.html">
   <meta name="theme-color" content="#f6f8fa">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Brute modules — termsploit-framework">
-  <meta property="og:description" content="Brute modules in termsploit-framework: Hash, ZIP, and PDF password recovery.">
+  <meta property="og:description" content="Brute modules in termsploit-framework: hash, archive, PDF, SSH, FTP, HTTP, and directory brute force.">
   <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-brute.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -55,22 +55,22 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html" class="active" aria-current="page">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
     <article class="content">
 <p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Brute</p>
 <h1>Brute modules</h1>
-<p class="lede">Recover passwords from hashes and encrypted files.</p>
-<p>3 modules in this group.</p>
+<p class="lede">Recover passwords, brute remote logins, and discover web paths.</p>
+<p>7 modules in this group.</p>
 
-      <article class="module" id="auxiliary-brute-hash">
-        <p class="module-path">auxiliary/brute/hash</p>
+      <article class="module" id="module-brute-hash">
+        <p class="module-path">module/brute/hash</p>
         <h2>Hash Cracker</h2>
         <p>Crack a password hash against a wordlist.</p>
         <p class="module-meta">3 options · 2 required</p>
@@ -84,11 +84,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/brute/hash; set HASH 5d41402abc4b2a76b9719d911017c592; set WORDLIST wordlist.txt; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/brute/hash; set HASH 5d41402abc4b2a76b9719d911017c592; set WORDLIST wordlist.txt; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-brute-pdf">
-        <p class="module-path">auxiliary/brute/pdf</p>
+      <article class="module" id="module-brute-pdf">
+        <p class="module-path">module/brute/pdf</p>
         <h2>PDF Password Cracker</h2>
         <p>Crack the password of an encrypted PDF document.</p>
         <p class="module-meta">2 options · 2 required</p>
@@ -101,11 +101,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/brute/pdf; set PDFFILE secret.pdf; set WORDLIST wordlist.txt; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/brute/pdf; set PDFFILE secret.pdf; set WORDLIST wordlist.txt; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-brute-zip">
-        <p class="module-path">auxiliary/brute/zip</p>
+      <article class="module" id="module-brute-zip">
+        <p class="module-path">module/brute/zip</p>
         <h2>ZIP Password Cracker</h2>
         <p>Crack the password of an encrypted ZIP archive.</p>
         <p class="module-meta">3 options · 2 required</p>
@@ -119,7 +119,92 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/brute/zip; set ZIPFILE archive.zip; set WORDLIST wordlist.txt; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/brute/zip; set ZIPFILE archive.zip; set WORDLIST wordlist.txt; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-brute-ssh">
+        <p class="module-path">module/brute/ssh</p>
+        <h2>SSH Password Cracker</h2>
+        <p>Try SSH usernames and passwords from wordlists with optional concurrent connections. Set either <code>USERNAME</code> or <code>USERLIST</code>.</p>
+        <p class="module-meta">7 options · 2 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>RHOSTS</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Target host or comma-separated hosts</td></tr>
+              <tr><td><code>RPORT</code></td><td>int</td><td>no</td><td><code>22</code></td><td>SSH port</td></tr>
+              <tr><td><code>USERNAME</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Single username; omit when using <code>USERLIST</code></td></tr>
+              <tr><td><code>USERLIST</code></td><td>path</td><td>no</td><td><code>—</code></td><td>File of usernames</td></tr>
+              <tr><td><code>WORDLIST</code></td><td>path</td><td>yes</td><td><code>—</code></td><td>Password wordlist</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>4</code></td><td>Concurrent connections</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>5</code></td><td>Connection timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/brute/ssh; set RHOSTS 192.168.1.10; set USERNAME root; set WORDLIST wordlist.txt; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-brute-ftp">
+        <p class="module-path">module/brute/ftp</p>
+        <h2>FTP Password Cracker</h2>
+        <p>Try FTP usernames and passwords from wordlists. Set either <code>USERNAME</code> or <code>USERLIST</code>.</p>
+        <p class="module-meta">6 options · 2 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>RHOSTS</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Target host</td></tr>
+              <tr><td><code>RPORT</code></td><td>int</td><td>no</td><td><code>21</code></td><td>FTP port</td></tr>
+              <tr><td><code>USERNAME</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Single username; omit when using <code>USERLIST</code></td></tr>
+              <tr><td><code>USERLIST</code></td><td>path</td><td>no</td><td><code>—</code></td><td>File of usernames</td></tr>
+              <tr><td><code>WORDLIST</code></td><td>path</td><td>yes</td><td><code>—</code></td><td>Password wordlist</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>5</code></td><td>Connection timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/brute/ftp; set RHOSTS 192.168.1.10; set USERNAME anonymous; set WORDLIST wordlist.txt; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-brute-http">
+        <p class="module-path">module/brute/http</p>
+        <h2>HTTP Basic Password Cracker</h2>
+        <p>Try HTTP Basic authentication usernames and passwords from wordlists. Set either <code>USERNAME</code> or <code>USERLIST</code>.</p>
+        <p class="module-meta">5 options · 2 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>URL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Protected URL</td></tr>
+              <tr><td><code>USERNAME</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Single username; omit when using <code>USERLIST</code></td></tr>
+              <tr><td><code>USERLIST</code></td><td>path</td><td>no</td><td><code>—</code></td><td>File of usernames</td></tr>
+              <tr><td><code>WORDLIST</code></td><td>path</td><td>yes</td><td><code>—</code></td><td>Password wordlist</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>5</code></td><td>Request timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/brute/http; set URL https://example.com/private; set USERNAME admin; set WORDLIST wordlist.txt; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-brute-dir">
+        <p class="module-path">module/brute/dir</p>
+        <h2>Directory Brute</h2>
+        <p>Discover web paths with status-code filtering and optional extensions.</p>
+        <p class="module-meta">7 options · 2 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>URL</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Base URL</td></tr>
+              <tr><td><code>WORDLIST</code></td><td>path</td><td>yes</td><td><code>—</code></td><td>Path wordlist</td></tr>
+              <tr><td><code>EXTENSIONS</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Comma-separated extensions such as <code>php,html</code></td></tr>
+              <tr><td><code>STATUS</code></td><td>text</td><td>no</td><td><code>200,204,301,302,307,401,403</code></td><td>Interesting status codes</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>10</code></td><td>Concurrent requests</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>5</code></td><td>Request timeout in seconds</td></tr>
+              <tr><td><code>USERAGENT</code></td><td>text</td><td>no</td><td><code>tsf/2.0</code></td><td>HTTP User-Agent</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/brute/dir; set URL https://example.com/; set WORDLIST paths.txt; set EXTENSIONS php,html; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">

@@ -34,7 +34,7 @@ def _resolve(host):
 
 
 @module(
-    path="auxiliary/osint/dns",
+    path="module/osint/dns",
     name="DNS Enumeration",
     description="Look up DNS records and discover common subdomains for a domain.",
     options=[

@@ -18,7 +18,7 @@ def _unlock(archive, names, password):
 
 
 @module(
-    path="auxiliary/brute/zip",
+    path="module/brute/zip",
     name="ZIP Password Cracker",
     description="Crack the password of an encrypted ZIP archive.",
     options=[

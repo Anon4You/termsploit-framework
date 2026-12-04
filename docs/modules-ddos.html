@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DoS modules — termsploit-framework</title>
-  <meta name="description" content="DoS modules in termsploit-framework: UDP, HTTP, L7, and Slowloris stress tests.">
+  <title>DDoS modules — termsploit-framework</title>
+  <meta name="description" content="DDoS modules in termsploit-framework: UDP, HTTP, L7, and Slowloris stress tests.">
 
-  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-dos.html">
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-ddos.html">
   <meta name="theme-color" content="#f6f8fa">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="DoS modules — termsploit-framework">
-  <meta property="og:description" content="DoS modules in termsploit-framework: UDP, HTTP, L7, and Slowloris stress tests.">
-  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-dos.html">
+  <meta property="og:title" content="DDoS modules — termsploit-framework">
+  <meta property="og:description" content="DDoS modules in termsploit-framework: UDP, HTTP, L7, and Slowloris stress tests.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-ddos.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -55,22 +55,22 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html" class="active" aria-current="page">DoS</a>
+        <a href="modules-ddos.html" class="active" aria-current="page">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
     <article class="content">
-<p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / DoS</p>
-<h1>DoS modules</h1>
+<p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / DDoS</p>
+<h1>DDoS modules</h1>
 <p class="lede">Stress-test service limits under load.</p>
 <p>4 modules in this group.</p>
 
-      <article class="module" id="auxiliary-dos-http">
-        <p class="module-path">auxiliary/dos/http</p>
+      <article class="module" id="module-ddos-http">
+        <p class="module-path">module/ddos/http</p>
         <h2>HTTP Flood Stress Test</h2>
         <p>Send HTTP GET requests at a URL to stress-test a web server.</p>
         <p class="module-meta">4 options · 1 required</p>
@@ -85,11 +85,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/dos/http; set URL https://example.com; set THREADS 32; set DURATION 30; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/ddos/http; set URL https://example.com; set THREADS 32; set DURATION 30; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-dos-l7">
-        <p class="module-path">auxiliary/dos/l7</p>
+      <article class="module" id="module-ddos-l7">
+        <p class="module-path">module/ddos/l7</p>
         <h2>Layer 7 Flood Stress Test</h2>
         <p>Send randomised HTTP requests at an application to stress-test Layer 7 handling.</p>
         <p class="module-meta">4 options · 1 required</p>
@@ -104,11 +104,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/dos/l7; set URL https://example.com; set THREADS 64; set DURATION 30; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/ddos/l7; set URL https://example.com; set THREADS 64; set DURATION 30; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-dos-slowloris">
-        <p class="module-path">auxiliary/dos/slowloris</p>
+      <article class="module" id="module-ddos-slowloris">
+        <p class="module-path">module/ddos/slowloris</p>
         <h2>Slowloris HTTP Stress Test</h2>
         <p>Hold many half-open HTTP connections to exhaust a server&#x27;s connection pool.</p>
         <p class="module-meta">5 options · 2 required</p>
@@ -124,11 +124,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/dos/slowloris; set RHOST example.com; set RPORT 80; set SOCKETS 200; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/ddos/slowloris; set RHOST example.com; set RPORT 80; set SOCKETS 200; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-dos-udp">
-        <p class="module-path">auxiliary/dos/udp</p>
+      <article class="module" id="module-ddos-udp">
+        <p class="module-path">module/ddos/udp</p>
         <h2>UDP Flood Stress Test</h2>
         <p>Send UDP datagrams at a host to stress-test its network stack.</p>
         <p class="module-meta">5 options · 2 required</p>
@@ -144,7 +144,7 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/dos/udp; set RHOST example.com; set RPORT 80; set DURATION 30; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/ddos/udp; set RHOST example.com; set RPORT 80; set DURATION 30; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">

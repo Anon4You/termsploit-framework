@@ -55,11 +55,11 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html" class="active" aria-current="page">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
@@ -69,8 +69,8 @@
 <p class="lede">Collect public signals about a target.</p>
 <p>6 modules in this group.</p>
 
-      <article class="module" id="auxiliary-osint-dns">
-        <p class="module-path">auxiliary/osint/dns</p>
+      <article class="module" id="module-osint-dns">
+        <p class="module-path">module/osint/dns</p>
         <h2>DNS Enumeration</h2>
         <p>Look up DNS records and discover common subdomains for a domain.</p>
         <p class="module-meta">4 options · 1 required</p>
@@ -85,11 +85,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/dns; set DOMAIN example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/dns; set DOMAIN example.com; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-osint-email">
-        <p class="module-path">auxiliary/osint/email</p>
+      <article class="module" id="module-osint-email">
+        <p class="module-path">module/osint/email</p>
         <h2>Email Recon</h2>
         <p>Validate an email address and inspect its domain&#x27;s mail records.</p>
         <p class="module-meta">1 option · 1 required</p>
@@ -101,11 +101,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/email; set EMAIL admin@example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/email; set EMAIL admin@example.com; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-osint-ipinfo">
-        <p class="module-path">auxiliary/osint/ipinfo</p>
+      <article class="module" id="module-osint-ipinfo">
+        <p class="module-path">module/osint/ipinfo</p>
         <h2>IP Address Lookup</h2>
         <p>Resolve geolocation and network information for an IP address.</p>
         <p class="module-meta">1 option</p>
@@ -117,11 +117,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/ipinfo; set IP 1.1.1.1; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/ipinfo; set IP 1.1.1.1; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-osint-phone">
-        <p class="module-path">auxiliary/osint/phone</p>
+      <article class="module" id="module-osint-phone">
+        <p class="module-path">module/osint/phone</p>
         <h2>Phone Number Lookup</h2>
         <p>Validate a phone number and resolve carrier, region and line type.</p>
         <p class="module-meta">2 options · 1 required</p>
@@ -134,11 +134,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/phone; set PHONE +14155552671; set REGION US; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/phone; set PHONE +14155552671; set REGION US; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-osint-username">
-        <p class="module-path">auxiliary/osint/username</p>
+      <article class="module" id="module-osint-username">
+        <p class="module-path">module/osint/username</p>
         <h2>Username Enumeration</h2>
         <p>Check where a username is registered across public sites.</p>
         <p class="module-meta">3 options · 1 required</p>
@@ -152,11 +152,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/username; set USERNAME johndoe; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/username; set USERNAME johndoe; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-osint-website">
-        <p class="module-path">auxiliary/osint/website</p>
+      <article class="module" id="module-osint-website">
+        <p class="module-path">module/osint/website</p>
         <h2>Website Recon</h2>
         <p>Gather DNS records and WHOIS registration data for a domain.</p>
         <p class="module-meta">1 option · 1 required</p>
@@ -168,12 +168,12 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/osint/website; set DOMAIN example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/osint/website; set DOMAIN example.com; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">
         <a href="modules-obfuscate.html">← Obfuscate</a>
-        <a class="next" href="modules-scan.html">Scan →</a>
+        <a class="next" href="modules-scanner.html">Scanner →</a>
       </div>
     </article>
   </main>

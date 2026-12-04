@@ -89,12 +89,12 @@
       </div>
 
       <h2 id="models">Module model</h2>
-      <p>A module is a <code>Module</code> dataclass registered by the <code>@module</code> decorator. It has a path, display name, description, options, and a <code>run</code> callable. The path controls the group: <code>auxiliary/&lt;category&gt;/&lt;name&gt;</code>.</p>
+      <p>A module is a <code>Module</code> dataclass registered by the <code>@module</code> decorator. It has a path, display name, description, options, and a <code>run</code> callable. The path controls the group: <code>module/&lt;category&gt;/&lt;name&gt;</code>.</p>
       <p>Options are <code>Opt</code> objects with a name, description, type, required flag, default, and optional choices. Supported types are <code>text</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>port</code>, <code>path</code>, and <code>enum</code>.</p>
       <pre><code>from ...module import Opt, module
 
 @module(
-    path="auxiliary/analyze/example",
+    path="module/analyze/example",
     name="Example Analyzer",
     description="Print the target value.",
     options=[
@@ -110,17 +110,17 @@ def run(opts):
 
       <h2 id="adding">Adding a module</h2>
       <ol>
-        <li>Create a file in an existing package, for example <code>tsf/modules/util/example.py</code>.</li>
+        <li>Create a file in an existing package, for example <code>tsf/modules/analyze/example.py</code>.</li>
         <li>Import it from that package’s <code>__init__.py</code>: <code>from . import example</code>.</li>
         <li>Give it a unique <code>path</code>. The second segment becomes the category shown in the docs and console.</li>
         <li>Add it to the matching <code>docs/modules-&lt;group&gt;.html</code> page.</li>
         <li>Run <code>make test</code> and exercise it from <code>tsfconsole</code>.</li>
       </ol>
       <p>Keep optional imports inside the module’s run path so the console starts even when an extra package is missing.</p>
-      <pre><code>Anon4You (tsf) &gt; use auxiliary/analyze/example
-Anon4You (example) &gt; show options
-Anon4You (example) &gt; set TARGET hello
-Anon4You (example) &gt; run</code></pre>
+      <pre><code>Anon4You (tsf) &gt; use module/analyze/example
+Anon4You (analyze/example) &gt; show options
+Anon4You (analyze/example) &gt; set TARGET hello
+Anon4You (analyze/example) &gt; run</code></pre>
 
       <h2 id="go-tools">Go tools</h2>
       <p>Both tools are small standalone binaries under <code>cmd/</code>. The Python modules prefer them when they exist and fall back to Python otherwise.</p>
@@ -160,7 +160,7 @@ Anon4You (example) &gt; run</code></pre>
 make test    # python compile check, smoke test, go vet
 make fmt     # gofmt the cmd tree</code></pre>
       <p>The smoke test runs the console through its non-interactive path and checks encoding round-trips, module listing, version output, search suggestions, and the prompt.</p>
-      <pre><code>python3 -m tsf -q -x "use auxiliary/analyze/encode; set MODE base64-encode; set DATA hello; run"</code></pre>
+      <pre><code>python3 -m tsf -q -x "use module/obfuscate/base; set MODE encode; set METHOD base64; set DATA hello; run"</code></pre>
       <p>For interactive changes, test in a real terminal at narrow and wide widths. The UI adapts below 70 columns.</p>
 
       <h2 id="docs">Docs &amp; Pages</h2>
@@ -188,14 +188,14 @@ make fmt     # gofmt the cmd tree</code></pre>
         <li><code>pyproject.toml</code> — <code>project.version</code></li>
       </ul>
       <pre><code>git add -A
-git commit -m "release: v2.0.1"
-git tag v2.0.1
+git commit -m "release: v2.1.0"
+git tag v2.1.0
 git push origin main
-git push origin v2.0.1</code></pre>
+git push origin v2.1.0</code></pre>
       <p>The workflow creates a GitHub Release for the tag with generated release notes. It does not compile or attach binaries; the installer builds the Go tools from source on the target device. GitHub attaches the source archives automatically.</p>
 
       <div class="page-nav">
-        <a href="modules-scan.html">← Scan</a>
+        <a href="modules-scanner.html">← Scanner</a>
         <span></span>
       </div>
     </article>

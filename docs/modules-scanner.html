@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scan modules — termsploit-framework</title>
-  <meta name="description" content="Scan modules in termsploit-framework: Port scan, admin panels, and web vulnerability checks.">
+  <title>Scanner modules — termsploit-framework</title>
+  <meta name="description" content="Scanner modules in termsploit-framework: Port scan, service fingerprinting, admin panels, and web vulnerability checks.">
 
-  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-scan.html">
+  <link rel="canonical" href="https://anon4you.github.io/termsploit-framework/modules-scanner.html">
   <meta name="theme-color" content="#f6f8fa">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Scan modules — termsploit-framework">
-  <meta property="og:description" content="Scan modules in termsploit-framework: Port scan, admin panels, and web vulnerability checks.">
-  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-scan.html">
+  <meta property="og:title" content="Scanner modules — termsploit-framework">
+  <meta property="og:description" content="Scanner modules in termsploit-framework: Port scan, service fingerprinting, admin panels, and web vulnerability checks.">
+  <meta property="og:url" content="https://anon4you.github.io/termsploit-framework/modules-scanner.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -55,22 +55,22 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html" class="active" aria-current="page">Scan</a>
+        <a href="modules-scanner.html" class="active" aria-current="page">Scanner</a>
       </nav>
     </aside>
 
     <article class="content">
 <p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Scan</p>
-<h1>Scan modules</h1>
+<h1>Scanner modules</h1>
 <p class="lede">Find open services and common web exposure.</p>
-<p>3 modules in this group.</p>
+<p>4 modules in this group.</p>
 
-      <article class="module" id="auxiliary-scan-adminpanel">
-        <p class="module-path">auxiliary/scan/adminpanel</p>
+      <article class="module" id="module-scanner-adminpanel">
+        <p class="module-path">module/scanner/adminpanel</p>
         <h2>Admin Panel Finder</h2>
         <p>Probe common administrative panel paths on a web server.</p>
         <p class="module-meta">3 options · 1 required</p>
@@ -84,11 +84,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/scan/adminpanel; set URL https://example.com; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/scanner/adminpanel; set URL https://example.com; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-scan-port">
-        <p class="module-path">auxiliary/scan/port</p>
+      <article class="module" id="module-scanner-port">
+        <p class="module-path">module/scanner/port</p>
         <h2>TCP Port Scanner</h2>
         <p>Scan TCP ports on a host using the bundled Go scanner or a Python fallback.</p>
         <p class="module-meta">5 options · 1 required</p>
@@ -104,11 +104,31 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/scan/port; set RHOSTS 192.168.1.10; set PORTS 1-1024; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/scanner/port; set RHOSTS 192.168.1.10; set PORTS 1-1024; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-scan-vuln">
-        <p class="module-path">auxiliary/scan/vuln</p>
+      <article class="module" id="module-scanner-service">
+        <p class="module-path">module/scanner/service</p>
+        <h2>Service Fingerprint</h2>
+        <p>Connect to TCP ports, identify common services, and optionally grab banners.</p>
+        <p class="module-meta">5 options · 1 required</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>RHOSTS</code></td><td>text</td><td>yes</td><td><code>—</code></td><td>Target host or IP</td></tr>
+              <tr><td><code>PORTS</code></td><td>text</td><td>no</td><td><code>21,22,25,53,...</code></td><td>Ports to probe</td></tr>
+              <tr><td><code>BANNER</code></td><td>bool</td><td>no</td><td><code>true</code></td><td>Grab service banners</td></tr>
+              <tr><td><code>THREADS</code></td><td>int</td><td>no</td><td><code>50</code></td><td>Worker threads</td></tr>
+              <tr><td><code>TIMEOUT</code></td><td>float</td><td>no</td><td><code>2</code></td><td>Connect and read timeout in seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>tsfconsole -x &quot;use module/scanner/service; set RHOSTS 192.168.1.10; set PORTS 22,80,443; run&quot;</code></pre>
+      </article>
+
+      <article class="module" id="module-scanner-vuln">
+        <p class="module-path">module/scanner/vuln</p>
         <h2>Web Vulnerability Scanner</h2>
         <p>Look for exposed files, reflected XSS and error-based SQL injection.</p>
         <p class="module-meta">3 options · 1 required</p>
@@ -122,7 +142,7 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/scan/vuln; set URL https://example.com/page; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/scanner/vuln; set URL https://example.com/page; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">

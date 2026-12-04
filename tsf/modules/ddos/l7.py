@@ -14,7 +14,7 @@ def _path():
 
 
 @module(
-    path="auxiliary/dos/l7",
+    path="module/ddos/l7",
     name="Layer 7 Flood Stress Test",
     description="Send randomised HTTP requests at an application to stress-test Layer 7 handling.",
     options=[

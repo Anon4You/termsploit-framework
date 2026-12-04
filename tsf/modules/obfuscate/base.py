@@ -2,6 +2,7 @@ import base64
 import binascii
 import gzip
 import sys
+import urllib.parse
 import zlib
 from pathlib import Path
 
@@ -17,6 +18,7 @@ METHODS = [
     "xor",
     "gzip-base64",
     "zlib-base64",
+    "url",
     "tsf",
 ]
 
@@ -78,6 +80,8 @@ def encode(data, method, key):
         return base64.b64encode(gzip.compress(data, mtime=0))
     if method == "zlib-base64":
         return base64.b64encode(zlib.compress(data))
+    if method == "url":
+        return urllib.parse.quote_from_bytes(data).encode()
     if method == "tsf":
         return b"tsf:" + b58encode(xor_bytes(data[::-1], key)).encode()
     raise ValueError(f"unknown method: {method}")
@@ -100,6 +104,8 @@ def decode(data, method, key):
         return gzip.decompress(_b64decode(data))
     if method == "zlib-base64":
         return zlib.decompress(_b64decode(data))
+    if method == "url":
+        return urllib.parse.unquote_to_bytes(data)
     if method == "tsf":
         text = data.strip()
         if text.startswith(b"tsf:"):
@@ -130,9 +136,9 @@ def _write(data, output):
 
 
 @module(
-    path="auxiliary/obfuscate/base",
+    path="module/obfuscate/base",
     name="Base Obfuscator",
-    description="Encode or decode data with base64, base32, base58, hex, XOR, reverse, compression, or the tsf layer.",
+    description="Encode or decode data with base64, base32, base58, hex, URL, XOR, reverse, compression, or the tsf layer.",
     options=[
         Opt("MODE", "Operation", required=True, type="enum", choices=MODES),
         Opt("METHOD", "Transform", type="enum", choices=METHODS, default="base64"),

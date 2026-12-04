@@ -6,7 +6,7 @@ from ...module import Opt, module
 
 
 @module(
-    path="auxiliary/dos/slowloris",
+    path="module/ddos/slowloris",
     name="Slowloris HTTP Stress Test",
     description="Hold many half-open HTTP connections to exhaust a server's connection pool.",
     options=[

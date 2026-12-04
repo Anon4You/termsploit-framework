@@ -20,7 +20,7 @@ SHELLS = {
 
 
 @module(
-    path="auxiliary/gather/revshell",
+    path="module/gather/revshell",
     name="Reverse Shell Generator",
     description="Generate a reverse shell one-liner for a given lhost/lport and language.",
     options=[

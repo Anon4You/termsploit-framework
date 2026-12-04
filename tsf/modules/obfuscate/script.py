@@ -311,7 +311,7 @@ def default_output(path, mode, language):
 
 
 @module(
-    path="auxiliary/obfuscate/script",
+    path="module/obfuscate/script",
     name="Script Obfuscator",
     description="Auto-detect a script by path or shebang and wrap it in a compressed, key-masked numeric loader; recover the original source.",
     options=[

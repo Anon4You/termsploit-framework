@@ -61,7 +61,7 @@ def _try_pypdf(lib, path, password):
 
 
 @module(
-    path="auxiliary/brute/pdf",
+    path="module/brute/pdf",
     name="PDF Password Cracker",
     description="Crack the password of an encrypted PDF document.",
     options=[

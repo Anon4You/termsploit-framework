@@ -29,7 +29,7 @@ SQL_ERRORS = [
 
 
 @module(
-    path="auxiliary/scan/vuln",
+    path="module/scanner/vuln",
     name="Web Vulnerability Scanner",
     description="Look for exposed files, reflected XSS and error-based SQL injection.",
     options=[

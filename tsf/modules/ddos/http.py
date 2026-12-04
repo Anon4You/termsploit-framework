@@ -7,7 +7,7 @@ from .common import user_agent
 
 
 @module(
-    path="auxiliary/dos/http",
+    path="module/ddos/http",
     name="HTTP Flood Stress Test",
     description="Send HTTP GET requests at a URL to stress-test a web server.",
     options=[

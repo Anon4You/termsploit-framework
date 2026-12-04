@@ -21,7 +21,7 @@ def _dig(domain, record):
 
 
 @module(
-    path="auxiliary/osint/website",
+    path="module/osint/website",
     name="Website Recon",
     description="Gather DNS records and WHOIS registration data for a domain.",
     options=[

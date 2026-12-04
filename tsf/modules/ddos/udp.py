@@ -7,7 +7,7 @@ from ...module import Opt, module
 
 
 @module(
-    path="auxiliary/dos/udp",
+    path="module/ddos/udp",
     name="UDP Flood Stress Test",
     description="Send UDP datagrams at a host to stress-test its network stack.",
     options=[

@@ -18,7 +18,7 @@ def _derive(password, salt):
 
 
 @module(
-    path="auxiliary/crypto/aes",
+    path="module/crypto/aes",
     name="AES-GCM File Vault",
     description="Encrypt or decrypt a file with AES-256-GCM and a password.",
     options=[

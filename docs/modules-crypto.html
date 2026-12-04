@@ -55,11 +55,11 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html" class="active" aria-current="page">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
@@ -69,8 +69,8 @@
 <p class="lede">Protect files with authenticated encryption.</p>
 <p>1 module in this group.</p>
 
-      <article class="module" id="auxiliary-crypto-aes">
-        <p class="module-path">auxiliary/crypto/aes</p>
+      <article class="module" id="module-crypto-aes">
+        <p class="module-path">module/crypto/aes</p>
         <h2>AES-GCM File Vault</h2>
         <p>Encrypt or decrypt a file with AES-256-GCM and a password.</p>
         <p class="module-meta">4 options · 3 required</p>
@@ -85,12 +85,12 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/crypto/aes; set MODE encrypt; set FILE notes.txt; set PASSWORD vault-pass; set OUTPUT notes.enc; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/crypto/aes; set MODE encrypt; set FILE notes.txt; set PASSWORD vault-pass; set OUTPUT notes.enc; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">
         <a href="modules-brute.html">← Brute</a>
-        <a class="next" href="modules-dos.html">DoS →</a>
+        <a class="next" href="modules-ddos.html">DDoS →</a>
       </div>
     </article>
   </main>

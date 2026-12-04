@@ -54,7 +54,7 @@ def _mx_records(domain):
 
 
 @module(
-    path="auxiliary/osint/email",
+    path="module/osint/email",
     name="Email Recon",
     description="Validate an email address and inspect its domain's mail records.",
     options=[

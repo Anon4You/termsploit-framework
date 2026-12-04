@@ -6,7 +6,7 @@ from ..osint.common import fetch
 
 
 @module(
-    path="auxiliary/gather/urlmask",
+    path="module/gather/urlmask",
     name="URL Masker",
     description="Shorten a URL and build a user@host style masked link.",
     options=[

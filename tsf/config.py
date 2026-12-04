@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 AUTHOR = "Anon4You"
 REPO = "https://github.com/Anon4You/termsploit-framework"
 DOCS = "https://anon4you.github.io/termsploit-framework/"

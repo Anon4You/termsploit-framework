@@ -25,7 +25,7 @@ INTERESTING = {200, 301, 302, 401, 403}
 
 
 @module(
-    path="auxiliary/scan/adminpanel",
+    path="module/scanner/adminpanel",
     name="Admin Panel Finder",
     description="Probe common administrative panel paths on a web server.",
     options=[

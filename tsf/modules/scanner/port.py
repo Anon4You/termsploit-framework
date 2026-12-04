@@ -46,7 +46,7 @@ def _python_scan(host, ports, timeout, workers):
 
 
 @module(
-    path="auxiliary/scan/port",
+    path="module/scanner/port",
     name="TCP Port Scanner",
     description="Scan TCP ports on a host using the bundled Go scanner or a Python fallback.",
     options=[

@@ -30,8 +30,8 @@ def main(argv=None):
         parser.print_help()
         print("\nExamples:")
         print("  tsfconsole")
-        print("  tsfconsole -q -x \"use auxiliary/scan/port; set RHOSTS example.com; set PORTS 1-100; run\"")
-        print("  tsfconsole -m auxiliary/osint/ipinfo")
+        print("  tsfconsole -q -x \"use module/scanner/port; set RHOSTS example.com; set PORTS 1-100; run\"")
+        print("  tsfconsole -m module/osint/ipinfo")
         return 0
 
     if args.version:

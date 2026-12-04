@@ -1,1 +1,1 @@
-from . import port, adminpanel, vuln  # noqa: F401
+from . import adminpanel, port, service, vuln  # noqa: F401

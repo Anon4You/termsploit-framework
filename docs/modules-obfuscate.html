@@ -55,32 +55,32 @@
         <a href="modules-analyze.html">Analyze</a>
         <a href="modules-brute.html">Brute</a>
         <a href="modules-crypto.html">Crypto</a>
-        <a href="modules-dos.html">DoS</a>
+        <a href="modules-ddos.html">DDoS</a>
         <a href="modules-gather.html">Gather</a>
         <a href="modules-obfuscate.html" class="active" aria-current="page">Obfuscate</a>
         <a href="modules-osint.html">OSINT</a>
-        <a href="modules-scan.html">Scan</a>
+        <a href="modules-scanner.html">Scanner</a>
       </nav>
     </aside>
 
     <article class="content">
 <p class="crumb"><a href="./">Docs</a> / <a href="modules.html">Modules</a> / Obfuscate</p>
 <h1>Obfuscate modules</h1>
-<p class="lede">Wrap, encode, and recover payloads and scripts.</p>
+<p class="lede">Wrap, encode, and recover scripts and data.</p>
 <p>2 modules in this group.</p>
 <p>Script Obfuscator detects the language from the extension or shebang and writes <code>&lt;name&gt;_ob.&lt;ext&gt;</code> by default. Use <code>MODE deobfuscate</code> to recover a wrapper.</p>
 
-      <article class="module" id="auxiliary-obfuscate-base">
-        <p class="module-path">auxiliary/obfuscate/base</p>
+      <article class="module" id="module-obfuscate-base">
+        <p class="module-path">module/obfuscate/base</p>
         <h2>Base Obfuscator</h2>
-        <p>Encode or decode data with base64, base32, base58, hex, XOR, reverse, compression, or the tsf layer.</p>
+        <p>Encode or decode data with base64, base32, base58, hex, URL, XOR, reverse, compression, or the tsf layer.</p>
         <p class="module-meta">6 options · 1 required</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>MODE</code></td><td>enum</td><td>yes</td><td><code>—</code></td><td>Operation<br>choices: <code>encode</code>, <code>decode</code></td></tr>
-              <tr><td><code>METHOD</code></td><td>enum</td><td>no</td><td><code>base64</code></td><td>Transform<br>choices: <code>base64</code>, <code>base32</code>, <code>base58</code>, <code>hex</code>, <code>reverse</code>, <code>xor</code>, <code>gzip-base64</code>, <code>zlib-base64</code>, <code>tsf</code></td></tr>
+              <tr><td><code>METHOD</code></td><td>enum</td><td>no</td><td><code>base64</code></td><td>Transform<br>choices: <code>base64</code>, <code>base32</code>, <code>base58</code>, <code>hex</code>, <code>reverse</code>, <code>xor</code>, <code>gzip-base64</code>, <code>zlib-base64</code>, <code>url</code>, <code>tsf</code></td></tr>
               <tr><td><code>KEY</code></td><td>text</td><td>no</td><td><code>tsf</code></td><td>XOR key for xor and tsf</td></tr>
               <tr><td><code>DATA</code></td><td>text</td><td>no</td><td><code>—</code></td><td>Text input</td></tr>
               <tr><td><code>FILE</code></td><td>path</td><td>no</td><td><code>—</code></td><td>Read input from a file instead of DATA</td></tr>
@@ -88,11 +88,11 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/obfuscate/base; set MODE encode; set METHOD tsf; set DATA hello; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/obfuscate/base; set MODE encode; set METHOD tsf; set DATA hello; run&quot;</code></pre>
       </article>
 
-      <article class="module" id="auxiliary-obfuscate-script">
-        <p class="module-path">auxiliary/obfuscate/script</p>
+      <article class="module" id="module-obfuscate-script">
+        <p class="module-path">module/obfuscate/script</p>
         <h2>Script Obfuscator</h2>
         <p>Auto-detect a script by path or shebang and wrap it with a compressed, key-masked numeric loader; recover the original source.</p>
         <p class="module-meta">4 options · 1 required</p>
@@ -107,8 +107,8 @@
             </tbody>
           </table>
         </div>
-        <pre><code>tsfconsole -x &quot;use auxiliary/obfuscate/script; set FILE script.py; run&quot;</code></pre>
-        <pre><code>tsfconsole -x &quot;use auxiliary/obfuscate/script; set MODE deobfuscate; set FILE script_ob.py; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/obfuscate/script; set FILE script.py; run&quot;</code></pre>
+        <pre><code>tsfconsole -x &quot;use module/obfuscate/script; set MODE deobfuscate; set FILE script_ob.py; run&quot;</code></pre>
       </article>
 
       <div class="page-nav">

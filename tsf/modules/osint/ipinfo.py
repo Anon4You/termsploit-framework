@@ -7,7 +7,7 @@ FIELDS = "status,message,country,regionName,city,zip,lat,lon,timezone,isp,org,as
 
 
 @module(
-    path="auxiliary/osint/ipinfo",
+    path="module/osint/ipinfo",
     name="IP Address Lookup",
     description="Resolve geolocation and network information for an IP address.",
     options=[
