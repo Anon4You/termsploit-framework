@@ -1,5 +1,7 @@
 import base64
+import contextlib
 import hashlib
+import io
 import hmac
 import json
 import os
@@ -238,5 +240,29 @@ assert suggestions(console, "us") == ["use"]
 console.handle("use module/obfuscate/base")
 assert console.prompt() == "Anon4You (obfuscate/base) > "
 assert "encode" in suggestions(console, "set MODE e")
+assert "cd" in suggestions(console, "c")
+assert "ls" in suggestions(console, "l")
+
+output = io.StringIO()
+with contextlib.redirect_stdout(output):
+    console.handle("clear; banner")
+    console.handle("clear;banner")
+assert "unknown command" not in output.getvalue(), output.getvalue()
+assert "\033[3J" in output.getvalue()
+
+old_cwd = os.getcwd()
+with tempfile.TemporaryDirectory() as tmp:
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            console.handle(f"cd {tmp}")
+        assert os.getcwd() == tmp, output.getvalue()
+        Path(tmp, "note.txt").write_text("hello from cat\n")
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            console.handle("ls")
+            console.handle("cat note.txt")
+        assert "note.txt" in output.getvalue()
+        assert "hello from cat" in output.getvalue()
+    finally:
+        os.chdir(old_cwd)
 
 print("smoke ok")

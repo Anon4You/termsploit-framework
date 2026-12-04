@@ -1,45 +1,117 @@
-# termsploit-framework
+# Termsploit Framework
 
-A modular penetration-testing console for Termux. Clean, open source, scriptable.
-Python core, Go-powered scanner and brute engine, Bash installer.
+**A modular security testing console built for Termux.**
 
-Docs: <https://anon4you.github.io/termsploit-framework/>
+Termsploit Framework brings reconnaissance, scanning, brute force, OSINT, and
+payload tooling into a single terminal workflow. The core is pure Python, the Go
+tools are optional accelerators, and every module follows the same
+`show / use / set / run` interface.
 
-> Use only against systems you own or are authorized to test.
+<p align="center">
+  <a href="https://github.com/Anon4You/termsploit-framework/releases">
+    <img src="https://img.shields.io/github/v/tag/Anon4You/termsploit-framework?label=release&sort=semver" alt="Latest release">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/Anon4You/termsploit-framework" alt="License">
+  </a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/platform-Termux-000000?logo=android&logoColor=3DDC84" alt="Termux">
+  <a href="https://anon4you.github.io/termsploit-framework/">
+    <img src="https://img.shields.io/badge/docs-online-2ea44f" alt="Documentation">
+  </a>
+</p>
 
-## Install
+<p align="center">
+  <img src="docs/assets/termsploit-console.jpg" alt="Termsploit console with module completion, grouped paths, and live module counts" width="760">
+</p>
+
+<p align="center">
+  <sub>Interactive module selection with live counts, grouped paths, and completion.</sub>
+</p>
+
+> **Authorised testing only.** Use Termsploit against systems you own or have
+> explicit permission to assess. You are responsible for how you use these tools.
+
+## Contents
+
+- [Why Termsploit](#why-termsploit)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Console workflow](#console-workflow)
+- [Module catalog](#module-catalog)
+- [Configuration](#configuration)
+- [Build and test](#build-and-test)
+- [Project layout](#project-layout)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Why Termsploit
+
+- **One console, one workflow.** Every module uses the same option, validation,
+  and execution model.
+- **Termux-native.** No desktop environment, browser, or external service is
+  required for the core console.
+- **Fast where it matters.** Optional Go binaries accelerate port scanning and
+  hash cracking, with Python fallbacks when Go is unavailable.
+- **Built to extend.** Modules are small Python files registered with a decorator;
+  documentation pages and CLI help follow the same structure.
+- **Comfortable on mobile.** Tables collapse, descriptions wrap, banners fit the
+  terminal, and history is preserved between sessions.
+
+## Requirements
+
+| Component | Required | Purpose |
+|---|---|---|
+| [Termux](https://termux.dev/) | Yes | Android terminal environment |
+| Python 3.10+ | Yes | Console and module runtime |
+| Go 1.21+ | Optional | `tsfscan` and `tsfbrute` binaries |
+| `qpdf` | Optional | Faster encrypted-PDF checks |
+| `dnsutils`, `whois` | Optional | DNS and domain reconnaissance |
+| Python extras | Optional | Completion UI, phone, DNS, PDF, and SSH helpers |
+
+The installer handles the system packages, Python extras, and optional Go build.
+The core console has no mandatory third-party Python dependencies.
+
+## Installation
+
+Install from Termux:
 
 ```bash
-curl -sL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | bash
+curl -fsSL https://github.com/Anon4You/termsploit-framework/raw/main/install.sh | bash
 ```
 
-Or from a local checkout:
+Or install from a local checkout:
 
 ```bash
+git clone https://github.com/Anon4You/termsploit-framework.git
+cd termsploit-framework
 ./install.sh
 ```
 
-Requirements are handled by the installer: Python 3, Go, `qpdf`, `dig`, `whois`,
-and the Python extras `phonenumbers`, `dnspython`, `pypdf`, `paramiko` and `prompt_toolkit`.
-Without Go, the scanner and hash cracker fall back to Python. Without `qpdf`, PDF
-cracking uses `pypdf`. SSH brute force uses `paramiko`. The installer provides the
-`tsfconsole` command.
-
-## Launch
+The installer writes the `tsfconsole` launcher and builds the Go tools when Go is
+available. To install as a Python package instead:
 
 ```bash
-tsfconsole                 # interactive console
-tsfconsole -q              # no banner
-tsfconsole -m module/scanner/port   # open a module on startup
-tsfconsole -x "use module/scanner/port; set RHOSTS example.com; set PORTS 1-200; run"
-tsfconsole -r commands.txt # run a resource file
+python3 -m pip install .
+# with optional helpers
+python3 -m pip install '.[full]'
 ```
 
-## Console
+Verify the installation:
 
-The console follows the familiar `show / use / set / run` flow.
-
+```bash
+tsfconsole -v
 ```
+
+## Quick start
+
+```bash
+tsfconsole
+```
+
+```text
 Anon4You (tsf) > show modules
 Anon4You (tsf) > use module/scanner/port
 Anon4You (scanner/port) > show options
@@ -50,107 +122,144 @@ Anon4You (scanner/port) > back
 Anon4You (tsf) > exit
 ```
 
-| Command | What it does |
+Non-interactive usage is supported for scripts and repeatable checks:
+
+```bash
+tsfconsole -q -x "use module/scanner/port; set RHOSTS example.com; set PORTS 1-200; run"
+tsfconsole -m module/osint/ipinfo
+tsfconsole -r commands.txt
+```
+
+## Console workflow
+
+The console follows a familiar module workflow:
+
+1. Select a module with `use`.
+2. Inspect and edit its options with `show options` and `set`.
+3. Run it with `run`.
+4. Leave it with `back`, or keep chaining commands with `;`.
+
+Command chaining works with or without spaces:
+
+```text
+Anon4You (tsf) > clear; banner
+Anon4You (tsf) > clear;banner
+Anon4You (tsf) > cd /sdcard; ls
+```
+
+### Command reference
+
+| Command | Description |
 |---|---|
-| `show modules` | List every module |
-| `show <type or group>` | List modules by type or group (`module`, `brute`, `scanner`) |
-| `show options` | Options of the current module |
-| `show missing` | Required options still unset |
-| `use <module>` | Select a module (path, prefix or search index) |
-| `info [module]` | Module details |
-| `search <term>` | Search module names and descriptions |
+| `show modules` | List every registered module |
+| `show <type or group>` | List modules by group, such as `show scanner` |
+| `show options` | Show the current module’s options |
+| `show missing` | Show required options that are still unset |
+| `use <module>` | Select a module by path, fragment, or search index |
+| `info [module]` | Show module details and options |
+| `search <term>` | Search module paths, names, and descriptions |
 | `set NAME value` | Set a module option |
 | `setg NAME value` | Set a global option for every module |
 | `unset NAME` / `unset all` | Clear a module option |
 | `run` | Run the current module |
-| `back` | Leave the module |
-| `banner`, `clear`, `help`, `version`, `exit` | Console utilities |
+| `back` | Leave the current module |
+| `ls [directory]` | List directory contents |
+| `cat <file>` | Print a file |
+| `cd [directory]` | Change the working directory |
+| `banner` | Print a random fitting banner |
+| `clear` | Clear the screen and scrollback |
+| `help` / `?` | Show the command list |
+| `sessions` / `jobs` | Show sessions or jobs |
+| `version` | Show version and live module counts |
+| `exit` / `quit` | Leave the console |
 
-Quoted values are supported: `set URL "https://example.com/a b"`.
-
-A 3-second startup spinner runs while modules load, and a 3-second shutdown spinner
-followed by a goodbye line runs on exit. The banner and `tsfconsole -v` show live
-module and submodule counts.
-History is saved to `~/.tsf_history` (override with `TSF_HISTORY`). Arrow keys
-recall previous commands. With `prompt_toolkit` installed the console shows green
-inline suggestions from history and a completion menu while typing; Tab completes
-commands, module paths, option names and enum values. Without it, readline still
-provides history and Tab completion.
-
-The layout adapts to the terminal width: on narrow mobile screens tables collapse
-to compact lists, long descriptions wrap, and banner art is picked or cropped to fit.
-
-## Modules
-
-### module/brute
-- `module/brute/hash` — crack md5/sha1/sha2/blake2 hashes from a wordlist
-- `module/brute/zip` — crack an encrypted ZIP
-- `module/brute/pdf` — crack an encrypted PDF (qpdf backend, pypdf fallback)
-- `module/brute/ssh` — try SSH usernames and passwords with Paramiko
-- `module/brute/ftp` — try FTP usernames and passwords
-- `module/brute/http` — try HTTP Basic authentication
-- `module/brute/dir` — discover web paths with status and extension filters
-
-### module/scanner
-- `module/scanner/port` — TCP port scan (Go `tsfscan`, Python fallback)
-- `module/scanner/service` — TCP service fingerprinting with banners
-- `module/scanner/adminpanel` — find common admin panels
-- `module/scanner/vuln` — exposed files, reflected XSS, error-based SQLi
-
-### module/osint
-- `module/osint/username` — username presence across sites
-- `module/osint/ipinfo` — IP geolocation and network info
-- `module/osint/phone` — phone validation, carrier, region
-- `module/osint/email` — email validation and MX lookup
-- `module/osint/website` — DNS records and WHOIS
-- `module/osint/dns` — DNS records and subdomain discovery
-
-### module/ddos
-- `module/ddos/udp`, `module/ddos/http`, `module/ddos/slowloris`, `module/ddos/l7`
-
-### module/gather
-- `module/gather/phish` — clone a page and capture submitted form data
-- `module/gather/urlmask` — shorten and mask a URL
-- `module/gather/revshell` — generate reverse-shell one-liners
-
-### module/crypto
-- `module/crypto/aes` — AES-256-GCM file vault
-
-### module/analyze
-- `module/analyze/hashid` — identify a hash type
-- `module/analyze/headers` — HTTP security-header audit
-- `module/analyze/jwt` — decode JWTs and verify HMAC signatures
-- `module/analyze/cors` — check CORS origin reflection and credentials
-
-### module/obfuscate
-- `module/obfuscate/base` — base64/base32/base58/hex/URL/XOR/reverse/compression and the tsf layer
-- `module/obfuscate/script` — auto-detect Bash, Python, Ruby, Lua, JavaScript, PHP and PowerShell and wrap them in a compressed, key-masked numeric loader
-  - recover with the same module: `set MODE deobfuscate`, `set FILE script_ob.py`, then `run`
-
-## Build the Go tools
+Quoted option values are supported:
 
 ```bash
-make build     # produces bin/tsfscan and bin/tsfbrute
-make test      # smoke test, compile-check python, vet go
+set URL "https://example.com/a b"
 ```
 
-`bin/tsfscan` and `bin/tsfbrute` are picked up automatically when present.
-The hash cracker uses every CPU core; the port scanner uses a worker pool.
+Tab completion covers commands, module paths, option names, and enum values.
+History is stored in `~/.tsf_history`.
 
-## Layout
+## Module catalog
 
+**31 modules in 8 groups.** Run `show modules` in the console, or open the
+[module reference](https://anon4you.github.io/termsploit-framework/modules.html)
+for options and examples.
+
+| Group | Focus | Modules |
+|---|---|---|
+| [Analyze](https://anon4you.github.io/termsploit-framework/modules-analyze.html) | Token, CORS, hash, and header inspection | `cors`, `hashid`, `headers`, `jwt` |
+| [Brute](https://anon4you.github.io/termsploit-framework/modules-brute.html) | Credential and archive cracking | `dir`, `ftp`, `hash`, `http`, `pdf`, `ssh`, `zip` |
+| [Crypto](https://anon4you.github.io/termsploit-framework/modules-crypto.html) | File encryption | `aes` |
+| [DDoS](https://anon4you.github.io/termsploit-framework/modules-ddos.html) | Authorised stress testing | `http`, `l7`, `slowloris`, `udp` |
+| [Gather](https://anon4you.github.io/termsploit-framework/modules-gather.html) | Payloads and capture pages | `phish`, `revshell`, `urlmask` |
+| [Obfuscate](https://anon4you.github.io/termsploit-framework/modules-obfuscate.html) | Encoding and script wrappers | `base`, `script` |
+| [OSINT](https://anon4you.github.io/termsploit-framework/modules-osint.html) | DNS, WHOIS, phone, email, IP, and username | `dns`, `email`, `ipinfo`, `phone`, `username`, `website` |
+| [Scanner](https://anon4you.github.io/termsploit-framework/modules-scanner.html) | Ports, services, panels, and web checks | `adminpanel`, `port`, `service`, `vuln` |
+
+All module paths use the form `module/<group>/<name>`, for example
+`module/scanner/service` or `module/analyze/jwt`.
+
+## Configuration
+
+| Variable | Description |
+|---|---|
+| `TSF_ROOT` | Override the project root used for banners and Go binaries |
+| `TSF_HISTORY` | Override the history file path |
+| `TSF_NO_PT` | Disable `prompt_toolkit` and use readline instead |
+
+The console adapts to narrow terminals by collapsing tables and wrapping long
+descriptions. Startup and shutdown use short status spinners when attached to a
+terminal.
+
+## Build and test
+
+```bash
+make build   # build bin/tsfscan and bin/tsfbrute
+make test    # compile Python, run smoke tests, vet Go
+make fmt     # format the Go command tree
 ```
-tsf/            Python package (console, module framework, modules)
-  console.py    interactive console and command dispatch
-  module.py     option/module model and registry
-  modules/      every module, grouped by capability
-cmd/            Go binaries (tsfscan, tsfbrute)
-banners/        ASCII banners
-docs/           GitHub Pages site
-.github/        release workflow
-install.sh      Termux installer
-tsfconsole      launcher
+
+The Python fallbacks keep the scanner and hash cracker usable when the Go binaries
+are absent. `make test` exercises module registration, command dispatch, local
+HTTP/TCP services, and the obfuscation round-trips.
+
+## Project layout
+
+```text
+tsf/                 Python package
+  console.py         interactive console and command dispatch
+  module.py          module model, options, and registry
+  modules/           modules grouped by capability
+cmd/                 Go tools for scanning and hash cracking
+banners/             terminal banner art
+docs/                GitHub Pages documentation and assets
+tests/               smoke and integration checks
+install.sh           Termux installer
+tsfconsole           local launcher
 ```
+
+## Documentation
+
+Full usage, module options, and development notes:
+
+- [Documentation](https://anon4you.github.io/termsploit-framework/)
+- [Installation](https://anon4you.github.io/termsploit-framework/installation.html)
+- [Console guide](https://anon4you.github.io/termsploit-framework/console.html)
+- [Module reference](https://anon4you.github.io/termsploit-framework/modules.html)
+- [Development](https://anon4you.github.io/termsploit-framework/development.html)
+
+## Contributing
+
+1. Keep modules focused and use the existing `Opt` and `@module` patterns.
+2. Add the module to its group’s `__init__.py` and documentation page.
+3. Run `make test` and check the console at a narrow terminal width.
+4. Open a pull request with a short description and test notes.
+
+Bug reports and feature requests are welcome in the
+[issue tracker](https://github.com/Anon4You/termsploit-framework/issues).
 
 ## License
 

@@ -1,3 +1,4 @@
+import os
 import re
 import shlex
 import sys
@@ -95,7 +96,10 @@ class Console:
         rows = [
             ["banner", "Show a random banner"],
             ["back", "Leave the current module"],
-            ["clear", "Clear the screen"],
+            ["cat <file>", "Print a file"],
+            ["cd [directory]", "Change the working directory"],
+            ["clear", "Clear the screen and scrollback"],
+            ["ls [directory]", "List directory contents"],
             ["exit / quit", "Exit the console"],
             ["help / ?", "Show this help"],
             ["info [module]", "Show module details"],
@@ -227,6 +231,43 @@ class Console:
         self._print_options(mod.options)
         ui.rule("=")
 
+    def cmd_cd(self, args):
+        if len(args) > 1:
+            ui.bad("usage: cd [directory]")
+            return
+        target = os.path.expanduser(args[0] if args else "~")
+        try:
+            os.chdir(target)
+        except OSError as exc:
+            ui.bad(f"cd: {exc}")
+            return
+        ui.info(f"cwd: {os.getcwd()}")
+
+    def cmd_ls(self, args):
+        if len(args) > 1:
+            ui.bad("usage: ls [directory]")
+            return
+        target = os.path.expanduser(args[0] if args else ".")
+        try:
+            entries = sorted(os.listdir(target))
+        except OSError as exc:
+            ui.bad(f"ls: {exc}")
+            return
+        for name in entries:
+            suffix = "/" if os.path.isdir(os.path.join(target, name)) else ""
+            print(name + suffix)
+
+    def cmd_cat(self, args):
+        if not args:
+            ui.bad("usage: cat <file>")
+            return
+        for name in args:
+            try:
+                with open(os.path.expanduser(name), "r", errors="replace") as handle:
+                    sys.stdout.write(handle.read())
+            except OSError as exc:
+                ui.bad(f"cat: {exc}")
+
     def cmd_search(self, args):
         if not args:
             ui.bad("usage: search <term>")
@@ -336,7 +377,13 @@ class Console:
 
     # -- dispatch -----------------------------------------------------
     def handle(self, line):
-        line = line.strip()
+        for raw in re.split(r"[;\n]+", line):
+            result = self._handle(raw.strip())
+            if result == "exit":
+                return result
+        return None
+
+    def _handle(self, line):
         if not line or line.startswith("#"):
             return None
         try:
@@ -355,7 +402,14 @@ class Console:
         elif cmd in ("version",):
             ui.version_info()
         elif cmd == "clear":
-            print("\033[2J\033[H", end="")
+            sys.stdout.write("\033[H\033[2J\033[3J")
+            sys.stdout.flush()
+        elif cmd == "cd":
+            self.cmd_cd(args)
+        elif cmd == "ls":
+            self.cmd_ls(args)
+        elif cmd == "cat":
+            self.cmd_cat(args)
         elif cmd == "show":
             self.cmd_show(args)
         elif cmd == "use":

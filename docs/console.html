@@ -119,8 +119,11 @@ Anon4You (osint/dns) &gt; back</code></pre>
             <tr><td><code>run</code></td><td>Run the current module.</td></tr>
             <tr><td><code>check</code></td><td>Run the module’s check function, when present.</td></tr>
             <tr><td><code>back</code></td><td>Leave the current module.</td></tr>
+            <tr><td><code>cat &lt;file&gt;</code></td><td>Print a file.</td></tr>
+            <tr><td><code>cd [directory]</code></td><td>Change the working directory for commands and modules.</td></tr>
+            <tr><td><code>ls [directory]</code></td><td>List directory contents.</td></tr>
             <tr><td><code>banner</code></td><td>Print a random fitting banner.</td></tr>
-            <tr><td><code>clear</code></td><td>Clear the screen.</td></tr>
+            <tr><td><code>clear</code></td><td>Clear the screen and scrollback.</td></tr>
             <tr><td><code>help</code>, <code>?</code></td><td>Show the command list.</td></tr>
             <tr><td><code>sessions</code>, <code>jobs</code></td><td>Show sessions or jobs. The console currently reports none.</td></tr>
             <tr><td><code>version</code></td><td>Show the version block and module counts.</td></tr>
@@ -128,6 +131,7 @@ Anon4You (osint/dns) &gt; back</code></pre>
           </tbody>
         </table>
       </div>
+      <p>Chain commands with <code>;</code>, for example <code>clear; banner</code> or <code>cd /sdcard; banner</code>.</p>
 
       <h2 id="options">Option types</h2>
       <p>Options are validated before a module runs. Values with spaces can be quoted.</p>
